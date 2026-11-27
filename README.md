@@ -5,6 +5,10 @@
 <h1 align="center">Nenu</h1>
 
 <p align="center">
+  <b>Português</b> · <a href="README.en.md">English</a> · <a href="README.es.md">Español</a>
+</p>
+
+<p align="center">
   Uma ilha no topo da tela do Windows 10 e 11.<br/>
   <a href="https://nenu-app.vercel.app">Site</a> ·
   <a href="https://github.com/Rabbit-Developers/Nenu-releases/releases/latest">Baixar a última versão</a>

@@ -187,6 +187,14 @@ footer a:hover{text-decoration:underline}
 .rev{opacity:0;transform:translateY(32px);transition:opacity .9s,transform .9s cubic-bezier(0,0,.5,1)}
 .rev.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rev,.ch .copy{opacity:1;transform:none;transition:none}}
+.langs{display:flex;align-items:center;gap:2px;margin-left:-8px}
+.langs button{font:600 11px/1 Inter,sans-serif;letter-spacing:.04em;color:#86868b;background:none;border:0;border-radius:8px;padding:6px 7px;min-height:28px;cursor:pointer}
+.langs button:hover{color:#fff}
+.langs button[aria-pressed="true"]{color:#fff;background:rgba(255,255,255,.12)}
+.langs button:focus-visible{outline:2px solid #2997ff;outline-offset:1px}
+@media(max-width:734px){.gnav nav{gap:18px}}
+.gnav .brand{white-space:nowrap}
+@media(max-width:480px){.gnav nav a[href*="github.com"]{display:none}}
 </style>
 </head>
 <body id="top">
@@ -202,9 +210,10 @@ footer a:hover{text-decoration:underline}
   <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE0MjYyYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDkwYiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii41IiBjeT0iLjU1IiByPSIuNTUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzMwZDE1OCIgc3RvcC1vcGFjaXR5PSIuMjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMGQxNTgiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibGVhZiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRlZTM3YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFjOGY0MiIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0idXJsKCNiZykiLz4KPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0idXJsKCNnbG93KSIvPjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIzMzAiIHJ4PSIxOTAiIHJ5PSI2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDEyMCwyMjAsMjAwLDAuMSkiIHN0cm9rZS13aWR0aD0iMyIvPjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIzMzAiIHJ4PSIxNTAiIHJ5PSI1NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDEyMCwyMjAsMjAwLDAuMTYpIiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTI1NiAzMTYgTDM1OC4zIDI0OC4wIEExNTAgOTMuMCAwIDEgMSAyOTkuOSAyMjcuMSBaIiBmaWxsPSJ1cmwoI2xlYWYpIi8+CjxwYXRoIGQ9Ik0yNTYgMzE2IEwxMjcuMCAzMTYuMCBNMjU2IDMxNiBMMTQ0LjMgMjc2LjAgTTI1NiAzMTYgTDE5MS41IDI0Ni43IE0yNTYgMzE2IEwyNTYuMCAyMzYuMCBNMjU2IDMxNiBMMzY3LjcgMjc2LjAgTTI1NiAzMTYgTDM4NS4wIDMxNi4wIE0yNTYgMzE2IEwzNjcuNyAzNTYuMCBNMjU2IDMxNiBMMzIwLjUgMzg1LjMgTTI1NiAzMTYgTDI1Ni4wIDM5Ni4wIE0yNTYgMzE2IEwxOTEuNSAzODUuMyBNMjU2IDMxNiBMMTQ0LjMgMzU2LjAiIHN0cm9rZT0icmdiYSgwLDYwLDIwLC4yOCkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTYpIj48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjExLjQiIHJ4PSIyMi4xIiByeT0iNTAuNiIgZmlsbD0iI2Y3ZjNlYSIgdHJhbnNmb3JtPSJyb3RhdGUoMC4wIDI1NiAyNjIpIiBzdHJva2U9InJnYmEoMCwwLDAsLjA4KSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjI1NiIgY3k9IjIxMS40IiByeD0iMjIuMSIgcnk9IjUwLjYiIGZpbGw9IiNmN2YzZWEiIHRyYW5zZm9ybT0icm90YXRlKDQ1LjAgMjU2IDI2MikiIHN0cm9rZT0icmdiYSgwLDAsMCwuMDgpIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjExLjQiIHJ4PSIyMi4xIiByeT0iNTAuNiIgZmlsbD0iI2Y3ZjNlYSIgdHJhbnNmb3JtPSJyb3RhdGUoOTAuMCAyNTYgMjYyKSIgc3Ryb2tlPSJyZ2JhKDAsMCwwLC4wOCkiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMTEuNCIgcng9IjIyLjEiIHJ5PSI1MC42IiBmaWxsPSIjZjdmM2VhIiB0cmFuc2Zvcm09InJvdGF0ZSgxMzUuMCAyNTYgMjYyKSIgc3Ryb2tlPSJyZ2JhKDAsMCwwLC4wOCkiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMTEuNCIgcng9IjIyLjEiIHJ5PSI1MC42IiBmaWxsPSIjZjdmM2VhIiB0cmFuc2Zvcm09InJvdGF0ZSgxODAuMCAyNTYgMjYyKSIgc3Ryb2tlPSJyZ2JhKDAsMCwwLC4wOCkiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMTEuNCIgcng9IjIyLjEiIHJ5PSI1MC42IiBmaWxsPSIjZjdmM2VhIiB0cmFuc2Zvcm09InJvdGF0ZSgyMjUuMCAyNTYgMjYyKSIgc3Ryb2tlPSJyZ2JhKDAsMCwwLC4wOCkiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMTEuNCIgcng9IjIyLjEiIHJ5PSI1MC42IiBmaWxsPSIjZjdmM2VhIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAuMCAyNTYgMjYyKSIgc3Ryb2tlPSJyZ2JhKDAsMCwwLC4wOCkiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMTEuNCIgcng9IjIyLjEiIHJ5PSI1MC42IiBmaWxsPSIjZjdmM2VhIiB0cmFuc2Zvcm09InJvdGF0ZSgzMTUuMCAyNTYgMjYyKSIgc3Ryb2tlPSJyZ2JhKDAsMCwwLC4wOCkiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMjcuNiIgcng9IjE1LjAiIHJ5PSIzNC40IiBmaWxsPSIjZmZlOWMyIiB0cmFuc2Zvcm09InJvdGF0ZSgyMi41IDI1NiAyNjIpIiBzdHJva2U9InJnYmEoMCwwLDAsLjA4KSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjI1NiIgY3k9IjIyNy42IiByeD0iMTUuMCIgcnk9IjM0LjQiIGZpbGw9IiNmZmU5YzIiIHRyYW5zZm9ybT0icm90YXRlKDY3LjUgMjU2IDI2MikiIHN0cm9rZT0icmdiYSgwLDAsMCwuMDgpIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjI3LjYiIHJ4PSIxNS4wIiByeT0iMzQuNCIgZmlsbD0iI2ZmZTljMiIgdHJhbnNmb3JtPSJyb3RhdGUoMTEyLjUgMjU2IDI2MikiIHN0cm9rZT0icmdiYSgwLDAsMCwuMDgpIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjI3LjYiIHJ4PSIxNS4wIiByeT0iMzQuNCIgZmlsbD0iI2ZmZTljMiIgdHJhbnNmb3JtPSJyb3RhdGUoMTU3LjUgMjU2IDI2MikiIHN0cm9rZT0icmdiYSgwLDAsMCwuMDgpIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjI3LjYiIHJ4PSIxNS4wIiByeT0iMzQuNCIgZmlsbD0iI2ZmZTljMiIgdHJhbnNmb3JtPSJyb3RhdGUoMjAyLjUgMjU2IDI2MikiIHN0cm9rZT0icmdiYSgwLDAsMCwuMDgpIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjI3LjYiIHJ4PSIxNS4wIiByeT0iMzQuNCIgZmlsbD0iI2ZmZTljMiIgdHJhbnNmb3JtPSJyb3RhdGUoMjQ3LjUgMjU2IDI2MikiIHN0cm9rZT0icmdiYSgwLDAsMCwuMDgpIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjI3LjYiIHJ4PSIxNS4wIiByeT0iMzQuNCIgZmlsbD0iI2ZmZTljMiIgdHJhbnNmb3JtPSJyb3RhdGUoMjkyLjUgMjU2IDI2MikiIHN0cm9rZT0icmdiYSgwLDAsMCwuMDgpIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjI3LjYiIHJ4PSIxNS4wIiByeT0iMzQuNCIgZmlsbD0iI2ZmZTljMiIgdHJhbnNmb3JtPSJyb3RhdGUoMzM3LjUgMjU2IDI2MikiIHN0cm9rZT0icmdiYSgwLDAsMCwuMDgpIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNjIiIHI9IjE4LjQiIGZpbGw9IiNmZjlmMGEiLz48L2c+PC9zdmc+" alt="" width="22" height="22">Nenu · Rabbit Developers</a>
   <nav aria-label="Site">
    <a class="hide-s" href="#design">Design</a>
-   <a class="hide-s" href="#recursos">Recursos</a>
+   <a class="hide-s" href="#recursos" data-t>Recursos</a>
    <a href="https://github.com/Rabbit-Developers/Nenu-releases">GitHub</a>
-   <a href="#baixar">Baixar</a>
+   <a href="#baixar" data-t>Baixar</a>
+   <span class="langs" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></span>
   </nav>
  </div>
 </header>
@@ -212,8 +221,8 @@ footer a:hover{text-decoration:underline}
 <nav class="lnav" id="lnav" aria-label="Nenu">
  <a class="lname" href="#top">Nenu</a>
  <div class="ll">
-  <a href="#c1">Música</a><a href="#design">Design</a><a href="#recursos">Recursos</a><a href="#numeros">Números</a>
-  <a class="btn sm" href="#baixar">Baixar</a>
+  <a href="#c1" data-t>Música</a><a href="#design">Design</a><a href="#recursos" data-t>Recursos</a><a href="#numeros" data-t>Números</a>
+  <a class="btn sm" href="#baixar" data-t>Baixar</a>
  </div>
 </nav>
 
@@ -246,38 +255,38 @@ footer a:hover{text-decoration:underline}
   <section class="ch hero in" id="c0" aria-label="Nenu">
    <div class="wrap">
     <div class="copy">
-     <h1 class="pname">Nenu para Windows</h1>
-     <p class="promise">Tudo à vista.<br>Nada no caminho.</p>
+     <h1 class="pname" data-t>Nenu para Windows</h1>
+     <p class="promise" data-t>Tudo à vista.<br>Nada no caminho.</p>
     </div>
     <div class="platter">
-     <p>Gratuito<span>Windows 10 e 11, 64 bits</span></p>
-     <a class="btn" href="#baixar">Baixar</a>
+     <p data-t>Gratuito<span>Windows 10 e 11, 64 bits</span></p>
+     <a class="btn" href="#baixar" data-t>Baixar</a>
     </div>
    </div>
   </section>
 
   <section class="ch r" id="c1"><div class="wrap"><div class="copy">
-   <p class="eyebrow">Música</p>
-   <h2 class="feature">A letra chega antes do refrão.</h2>
-   <p class="lead">Com qualquer player do Windows tocando, a ilha se abre com <b>capa, controles e a letra sincronizada</b>, linha por linha. A cor da barra vem da capa do álbum.</p>
+   <p class="eyebrow" data-t>Música</p>
+   <h2 class="feature" data-t>A letra chega antes do refrão.</h2>
+   <p class="lead" data-t>Com qualquer player do Windows tocando, a ilha se abre com <b>capa, controles e a letra sincronizada</b>, linha por linha. A cor da barra vem da capa do álbum.</p>
   </div></div></section>
 
   <section class="ch" id="c2"><div class="wrap"><div class="copy">
-   <p class="eyebrow">Gravação</p>
-   <h2 class="feature">Grave a ideia antes que ela fuja.</h2>
-   <p class="lead">Um clique e a ilha vira gravador, com <b>a onda sonora ao vivo</b> e o tempo correndo. Você continua no que estava fazendo.</p>
+   <p class="eyebrow" data-t>Gravação</p>
+   <h2 class="feature" data-t>Grave a ideia antes que ela fuja.</h2>
+   <p class="lead" data-t>Um clique e a ilha vira gravador, com <b>a onda sonora ao vivo</b> e o tempo correndo. Você continua no que estava fazendo.</p>
   </div></div></section>
 
   <section class="ch r" id="c3"><div class="wrap"><div class="copy">
-   <p class="eyebrow">Clima</p>
-   <h2 class="feature">O céu de hoje, em uma olhada.</h2>
-   <p class="lead">Temperatura, máxima e mínima e <b>o caminho do sol</b> entre o nascer e o pôr, sem sair do que você está fazendo.</p>
+   <p class="eyebrow" data-t>Clima</p>
+   <h2 class="feature" data-t>O céu de hoje, em uma olhada.</h2>
+   <p class="lead" data-t>Temperatura, máxima e mínima e <b>o caminho do sol</b> entre o nascer e o pôr, sem sair do que você está fazendo.</p>
   </div></div></section>
 
   <section class="ch" id="c4"><div class="wrap"><div class="copy">
-   <p class="eyebrow">Agenda</p>
-   <h2 class="feature">A reunião te chama. Não o contrário.</h2>
-   <p class="lead">O mês e os próximos compromissos do <b>Google Agenda, Outlook, Notion e Todoist</b> numa faixa da tela. E dá para criar uma tarefa direto da ilha.</p>
+   <p class="eyebrow" data-t>Agenda</p>
+   <h2 class="feature" data-t>A reunião te chama. Não o contrário.</h2>
+   <p class="lead" data-t>O mês e os próximos compromissos do <b>Google Agenda, Outlook, Notion e Todoist</b> numa faixa da tela. E dá para criar uma tarefa direto da ilha.</p>
   </div></div></section>
  </div>
 </div>
@@ -286,37 +295,37 @@ footer a:hover{text-decoration:underline}
 <section class="chapter center" id="design">
  <div class="wrap"><div class="copy rev">
   <p class="eyebrow">Design</p>
-  <h2 class="display">Pequena por fora. Cheia por dentro.</h2>
-  <p class="lead">Em repouso, o Nenu é <b>uma pílula preta no topo da tela</b>. Quando algo acontece, ela se abre no tamanho certo para aquilo e volta a encolher depois, com animação de mola, como um objeto e não como uma janela.</p>
+  <h2 class="display" data-t>Pequena por fora. Cheia por dentro.</h2>
+  <p class="lead" data-t>Em repouso, o Nenu é <b>uma pílula preta no topo da tela</b>. Quando algo acontece, ela se abre no tamanho certo para aquilo e volta a encolher depois, com animação de mola, como um objeto e não como uma janela.</p>
  </div></div>
- <div class="macro rev"><canvas id="macro" width="2520" height="1000" aria-label="A ilha aberta tocando música, com capa, controles e letra sincronizada"></canvas></div>
+ <div class="macro rev"><canvas id="macro" width="2520" height="1000" aria-label="A ilha aberta tocando música, com capa, controles e letra sincronizada" data-ta></canvas></div>
 </section>
 
 <!-- ======================= luz de performance -->
 <section class="chapter center" style="padding-top:0">
  <div class="wrap"><div class="copy rev" id="sweepbox">
-  <p class="eyebrow">Discreta</p>
-  <h2 class="display sweep">Aparece quando importa.</h2>
-  <p class="lead">Abriu um app, a ilha <b>sobe e sai da frente</b>. Para chamá-la de volta, leve o cursor ao topo e gire a roda do mouse. Em jogos e vídeos em tela cheia, <b>ela se esconde sozinha</b>. Na área de trabalho vazia, fica à vista.</p>
+  <p class="eyebrow" data-t>Discreta</p>
+  <h2 class="display sweep" data-t>Aparece quando importa.</h2>
+  <p class="lead" data-t>Abriu um app, a ilha <b>sobe e sai da frente</b>. Para chamá-la de volta, leve o cursor ao topo e gire a roda do mouse. Em jogos e vídeos em tela cheia, <b>ela se esconde sozinha</b>. Na área de trabalho vazia, fica à vista.</p>
  </div></div>
 </section>
 
 <!-- ======================= galeria -->
 <section class="chapter charcoal" id="recursos">
  <div class="wrap ghead rev">
-  <h2 class="h">Mais coisas cabem no topo.</h2>
-  <a class="tlink" href="https://github.com/Rabbit-Developers/Nenu-releases/releases">Ver todas as versões ›</a>
+  <h2 class="h" data-t>Mais coisas cabem no topo.</h2>
+  <a class="tlink" href="https://github.com/Rabbit-Developers/Nenu-releases/releases" data-t>Ver todas as versões ›</a>
  </div>
  <div class="gallery" id="gallery">
-  <figure class="gitem"><canvas width="1392" height="904" data-st="calc" aria-label="Calculadora na ilha"></canvas><figcaption><b>Calculadora rápida.</b> Contas, porcentagem e conversão de unidades e moedas, com o resultado ali no topo.</figcaption></figure>
-  <figure class="gitem"><canvas width="1392" height="904" data-st="battery" aria-label="Bateria do mouse e do fone"></canvas><figcaption><b>Bateria dos periféricos.</b> Mouse e fone Bluetooth com a carga à vista na aba Sistema, sem abrir outro programa.</figcaption></figure>
-  <figure class="gitem"><canvas width="1392" height="904" data-st="apps" aria-label="Fileira de apps rápidos"></canvas><figcaption><b>Apps rápidos.</b> Seus atalhos numa fileira, e você escolhe quais aparecem.</figcaption></figure>
-  <figure class="gitem"><canvas width="1392" height="904" data-st="volume" aria-label="Indicador de volume"></canvas><figcaption><b>Volume e brilho.</b> Mexeu no teclado, a ilha mostra o nível na hora.</figcaption></figure>
-  <figure class="gitem"><canvas width="1392" height="904" data-st="custom" aria-label="Escolha do que aparece na ilha"></canvas><figcaption><b>Do seu jeito.</b> Ligue e desligue cada módulo, escolha o lado da tela e ajuste fonte e cor da letra.</figcaption></figure>
+  <figure class="gitem"><canvas width="1392" height="904" data-st="calc" aria-label="Calculadora na ilha" data-ta></canvas><figcaption data-t><b>Calculadora rápida.</b> Contas, porcentagem e conversão de unidades e moedas, com o resultado ali no topo.</figcaption></figure>
+  <figure class="gitem"><canvas width="1392" height="904" data-st="battery" aria-label="Bateria do mouse e do fone" data-ta></canvas><figcaption data-t><b>Bateria dos periféricos.</b> Mouse e fone Bluetooth com a carga à vista na aba Sistema, sem abrir outro programa.</figcaption></figure>
+  <figure class="gitem"><canvas width="1392" height="904" data-st="apps" aria-label="Fileira de apps rápidos" data-ta></canvas><figcaption data-t><b>Apps rápidos.</b> Seus atalhos numa fileira, e você escolhe quais aparecem.</figcaption></figure>
+  <figure class="gitem"><canvas width="1392" height="904" data-st="volume" aria-label="Indicador de volume" data-ta></canvas><figcaption data-t><b>Volume e brilho.</b> Mexeu no teclado, a ilha mostra o nível na hora.</figcaption></figure>
+  <figure class="gitem"><canvas width="1392" height="904" data-st="custom" aria-label="Escolha do que aparece na ilha" data-ta></canvas><figcaption data-t><b>Do seu jeito.</b> Ligue e desligue cada módulo, escolha o lado da tela e ajuste fonte e cor da letra.</figcaption></figure>
  </div>
  <div class="wrap paddles">
-  <button class="paddle" id="prev" type="button" aria-label="Anterior" disabled><svg><use href="#chev-l"/></svg></button>
-  <button class="paddle" id="next" type="button" aria-label="Próximo"><svg><use href="#chev-r"/></svg></button>
+  <button class="paddle" id="prev" type="button" aria-label="Anterior" data-ta disabled><svg><use href="#chev-l"/></svg></button>
+  <button class="paddle" id="next" type="button" aria-label="Próximo" data-ta><svg><use href="#chev-r"/></svg></button>
  </div>
 </section>
 
@@ -324,22 +333,22 @@ footer a:hover{text-decoration:underline}
 <section class="chapter" id="numeros">
  <div class="proof rev">
   <div class="ghead">
-   <h2 class="h-lg">Pequena no tamanho.<br>Grande na lista.</h2>
-   <a class="tlink" href="https://github.com/Rabbit-Developers/Nenu-releases/releases">Notas de cada versão ›</a>
+   <h2 class="h-lg" data-t>Pequena no tamanho.<br>Grande na lista.</h2>
+   <a class="tlink" href="https://github.com/Rabbit-Developers/Nenu-releases/releases" data-t>Notas de cada versão ›</a>
   </div>
   <div class="pgrid">
-   <div class="tile"><span class="fig">Grátis</span><p>Para baixar e usar.</p></div>
+   <div class="tile"><span class="fig" data-t>Grátis</span><p data-t>Para baixar e usar.</p></div>
    <div class="tile">
     <svg viewBox="0 0 120 72" aria-hidden="true"><rect x="10" y="40" width="100" height="22" rx="11" fill="none" stroke="#333336" stroke-width="2" stroke-dasharray="4 5"/><rect x="30" y="8" width="60" height="18" rx="9" fill="#f5f5f7"/><path d="M60 50V32m-7 6 7-7 7 7" fill="none" stroke="#2997ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <p>Sobe e sai da frente quando você abre um app.</p>
+    <p data-t>Sobe e sai da frente quando você abre um app.</p>
    </div>
-   <div class="tile"><span class="fig">3</span><p>lados do topo para ela morar: esquerda, centro ou direita.</p></div>
-   <div class="tile"><span class="fig">4</span><p>agendas numa ilha só: Google, Outlook, Notion e Todoist.</p></div>
+   <div class="tile"><span class="fig">3</span><p data-t>lados do topo para ela morar: esquerda, centro ou direita.</p></div>
+   <div class="tile"><span class="fig">4</span><p data-t>agendas numa ilha só: Google, Outlook, Notion e Todoist.</p></div>
    <div class="tile">
     <svg viewBox="0 0 140 72" style="width:140px" aria-hidden="true"><circle cx="36" cy="36" r="26" fill="none" stroke="#1d1d1f" stroke-width="7"/><circle cx="36" cy="36" r="26" fill="none" stroke="#30d158" stroke-width="7" stroke-linecap="round" stroke-dasharray="117.6 163.4" transform="rotate(-90 36 36)"/><circle cx="104" cy="36" r="26" fill="none" stroke="#1d1d1f" stroke-width="7"/><circle cx="104" cy="36" r="26" fill="none" stroke="#30d158" stroke-width="7" stroke-linecap="round" stroke-dasharray="147 163.4" transform="rotate(-90 104 36)"/><rect x="30" y="26" width="12" height="20" rx="6" fill="none" stroke="#f5f5f7" stroke-width="2.4"/><path d="M96 40v-4a8 8 0 0 1 16 0v4m-16 0v5h3v-7m13 2v5h-3v-7" fill="none" stroke="#f5f5f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <p>Bateria do mouse e do fone, na aba Sistema.</p>
+    <p data-t>Bateria do mouse e do fone, na aba Sistema.</p>
    </div>
-   <div class="tile"><span class="fig">3</span><p>idiomas: português, inglês e espanhol.</p></div>
+   <div class="tile"><span class="fig">3</span><p data-t>idiomas: português, inglês e espanhol.</p></div>
   </div>
  </div>
 </section>
@@ -348,33 +357,33 @@ footer a:hover{text-decoration:underline}
 <section class="chapter light" id="baixar">
  <div class="wrap">
   <div class="ghead rev">
-   <h2 class="h">Escolha como instalar.</h2>
-   <a class="tlink" href="https://github.com/Rabbit-Developers/Nenu-releases/releases">Todas as versões ›</a>
+   <h2 class="h" data-t>Escolha como instalar.</h2>
+   <a class="tlink" href="https://github.com/Rabbit-Developers/Nenu-releases/releases" data-t>Todas as versões ›</a>
   </div>
   <div class="cards2 rev">
    <article class="card">
     <div>
-     <p class="lab">Recomendado</p>
-     <h3>Instalador</h3>
-     <p>Instala para o seu usuário, com atalho no menu Iniciar e desinstalador do Windows.</p>
+     <p class="lab" data-t>Recomendado</p>
+     <h3 data-t>Instalador</h3>
+     <p data-t>Instala para o seu usuário, com atalho no menu Iniciar e desinstalador do Windows.</p>
     </div>
     <div class="art"><svg viewBox="0 0 360 150" aria-hidden="true"><rect x="40" y="10" width="280" height="130" rx="14" fill="#f5f5f7"/><rect x="40" y="10" width="280" height="130" rx="14" fill="none" stroke="#d2d2d7"/><rect x="128" y="22" width="104" height="22" rx="11" fill="#1d1d1f"/><circle cx="141" cy="33" r="4" fill="#f5f5f7"/><rect x="40" y="112" width="280" height="28" fill="#e8e8ed"/><rect x="40" y="112" width="280" height="1" fill="#d2d2d7"/><rect x="162" y="117" width="18" height="18" rx="5" fill="#1d1d1f"/><rect x="186" y="117" width="18" height="18" rx="5" fill="#0071e3"/><rect x="138" y="117" width="18" height="18" rx="5" fill="#86868b"/></svg></div>
-    <div class="row"><p style="font-size:14px">Arquivo <b style="color:#1d1d1f">Nenu Setup .exe</b></p><a class="btn" href="https://github.com/Rabbit-Developers/Nenu-releases/releases/latest">Baixar</a></div>
+    <div class="row"><p style="font-size:14px" data-t>Arquivo <b style="color:#1d1d1f">Nenu Setup .exe</b></p><a class="btn" href="https://github.com/Rabbit-Developers/Nenu-releases/releases/latest" data-t>Baixar</a></div>
    </article>
    <article class="card">
     <div>
-     <p class="lab">Sem instalar</p>
-     <h3>Portátil</h3>
-     <p>Um único arquivo que roda direto, de qualquer pasta ou pendrive. Bom para experimentar.</p>
+     <p class="lab" data-t>Sem instalar</p>
+     <h3 data-t>Portátil</h3>
+     <p data-t>Um único arquivo que roda direto, de qualquer pasta ou pendrive. Bom para experimentar.</p>
     </div>
     <div class="art"><svg viewBox="0 0 360 150" aria-hidden="true"><rect x="138" y="14" width="84" height="110" rx="12" fill="#f5f5f7" stroke="#d2d2d7"/><path d="M198 14v22a4 4 0 0 0 4 4h20" fill="none" stroke="#d2d2d7"/><rect x="152" y="58" width="56" height="20" rx="10" fill="#1d1d1f"/><circle cx="163" cy="68" r="3.5" fill="#f5f5f7"/><text x="180" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#6e6e73">.exe</text><path d="M180 132v6" stroke="#d2d2d7" stroke-width="2"/></svg></div>
-    <div class="row"><p style="font-size:14px">Arquivo <b style="color:#1d1d1f">Nenu .exe</b></p><a class="btn" href="https://github.com/Rabbit-Developers/Nenu-releases/releases/latest">Baixar</a></div>
+    <div class="row"><p style="font-size:14px" data-t>Arquivo <b style="color:#1d1d1f">Nenu .exe</b></p><a class="btn" href="https://github.com/Rabbit-Developers/Nenu-releases/releases/latest" data-t>Baixar</a></div>
    </article>
   </div>
   <div class="cards3 rev">
-   <article class="card" id="smartscreen"><p class="lab">Primeira vez</p><h3>O Windows avisou?</h3><p>O app ainda não tem assinatura digital. Em “O Windows protegeu o computador”, clique em <b style="color:#1d1d1f">Mais informações</b> e depois em <b style="color:#1d1d1f">Executar assim mesmo</b>.</p></article>
-   <article class="card" id="requisitos"><p class="lab">Requisitos</p><h3>Windows 10 ou 11</h3><p>Versão de 64 bits. Não precisa de conta nem de cadastro para usar.</p></article>
-   <article class="card"><p class="lab">Atualizações</p><h3>Cada versão no GitHub</h3><p>As novas versões saem na página de releases, com a lista do que mudou. <a class="tlink" href="https://github.com/Rabbit-Developers/Nenu-releases/releases">Ver releases ›</a></p></article>
+   <article class="card" id="smartscreen"><p class="lab" data-t>Primeira vez</p><h3 data-t>O Windows avisou?</h3><p data-t>O app ainda não tem assinatura digital. Em “O Windows protegeu o computador”, clique em <b style="color:#1d1d1f">Mais informações</b> e depois em <b style="color:#1d1d1f">Executar assim mesmo</b>.</p></article>
+   <article class="card" id="requisitos"><p class="lab" data-t>Requisitos</p><h3 data-t>Windows 10 ou 11</h3><p data-t>Versão de 64 bits. Não precisa de conta nem de cadastro para usar.</p></article>
+   <article class="card"><p class="lab" data-t>Atualizações</p><h3 data-t>Cada versão no GitHub</h3><p data-t>As novas versões saem na página de releases, com a lista do que mudou. <a class="tlink" href="https://github.com/Rabbit-Developers/Nenu-releases/releases">Ver releases ›</a></p></article>
   </div>
  </div>
 </section>
@@ -382,11 +391,11 @@ footer a:hover{text-decoration:underline}
 <!-- ======================= diretório -->
 <section class="index">
  <div class="wrap">
-  <h2 class="h">Explore o Nenu.</h2>
+  <h2 class="h" data-t>Explore o Nenu.</h2>
   <div class="cols">
-   <div class="big"><h4>Recursos</h4><ul><li><a href="#c1">Música e letras</a></li><li><a href="#c2">Gravação</a></li><li><a href="#c3">Clima</a></li><li><a href="#c4">Agenda</a></li><li><a href="#recursos">Calculadora e mais</a></li></ul></div>
-   <div class="small"><h4>Baixar</h4><ul><li><a href="https://github.com/Rabbit-Developers/Nenu-releases/releases/latest">Instalador</a></li><li><a href="https://github.com/Rabbit-Developers/Nenu-releases/releases/latest">Versão portátil</a></li><li><a href="https://github.com/Rabbit-Developers/Nenu-releases/releases">Todas as versões</a></li></ul></div>
-   <div class="small"><h4>Ajuda</h4><ul><li><a href="#requisitos">Requisitos</a></li><li><a href="#smartscreen">Aviso do Windows</a></li><li><a href="https://github.com/Rabbit-Developers/Nenu-releases/issues">Relatar um problema</a></li></ul></div>
+   <div class="big"><h4 data-t>Recursos</h4><ul><li><a href="#c1" data-t>Música e letras</a></li><li><a href="#c2" data-t>Gravação</a></li><li><a href="#c3" data-t>Clima</a></li><li><a href="#c4" data-t>Agenda</a></li><li><a href="#recursos" data-t>Calculadora e mais</a></li></ul></div>
+   <div class="small"><h4 data-t>Baixar</h4><ul><li><a href="https://github.com/Rabbit-Developers/Nenu-releases/releases/latest" data-t>Instalador</a></li><li><a href="https://github.com/Rabbit-Developers/Nenu-releases/releases/latest" data-t>Versão portátil</a></li><li><a href="https://github.com/Rabbit-Developers/Nenu-releases/releases" data-t>Todas as versões</a></li></ul></div>
+   <div class="small"><h4 data-t>Ajuda</h4><ul><li><a href="#requisitos" data-t>Requisitos</a></li><li><a href="#smartscreen" data-t>Aviso do Windows</a></li><li><a href="https://github.com/Rabbit-Developers/Nenu-releases/issues" data-t>Relatar um problema</a></li></ul></div>
   </div>
  </div>
 </section>
@@ -394,8 +403,8 @@ footer a:hover{text-decoration:underline}
 
 <footer>
  <div class="wrap">
-  <p class="terms">Músicas, letras, compromissos e clima mostrados nesta página são exemplos. A letra sincronizada depende de a faixa ter letra disponível.</p>
-  <div class="legal"><span>Copyright © 2026 Rabbit Developers.</span><span>Nenu para Windows · <a href="https://github.com/Rabbit-Developers/Nenu-releases">GitHub</a></span></div>
+  <p class="terms" data-t>Músicas, letras, compromissos e clima mostrados nesta página são exemplos. A letra sincronizada depende de a faixa ter letra disponível.</p>
+  <div class="legal"><span>Copyright © 2026 Rabbit Developers.</span><span data-t>Nenu para Windows · <a href="https://github.com/Rabbit-Developers/Nenu-releases">GitHub</a></span></div>
  </div>
 </footer>
 
@@ -408,6 +417,17 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* idioma: ?lang=, depois a escolha salva, depois o idioma do navegador */
+const TXS={"pt": {"loc": "pt-BR", "wall": "24°  céu limpo", "song": "Janela Aberta", "artist": "Lua Baixa", "rec": "Gravando", "city": "São Paulo · céu limpo", "hilo": "máx 28°  ·  mín 17°", "rise": "nascer 05:31", "set": "pôr 18:44", "wd": "DSTQQSS", "today": "Hoje", "show": "Mostrar na ilha", "expr": "1.280 × 12%", "res": "153,6", "conv": "Converter", "mi": "= 3,11 mi", "lyr": ["a cidade acende devagar", "e o rádio toca só pra nós", "deixa a janela aberta", "que a noite chega sem pedir", "e a gente canta outra vez"], "ev": [["09:00", "Aula de programação", "#5ac8fa"], ["14:30", "Reunião do projeto", "#bf5af2"], ["19:30", "Academia", "#30d158"]], "mods": ["Música", "Letras", "Clima", "Agenda", "Voz"], "mouse": "Mouse", "phones": "Fone", "ghz": "2,4 GHz", "apps": ["Terminal", "Navegador", "Notas", "Música", "Arquivos", "Fotos"], "title": "Nenu para Windows", "desc": "Nenu é uma ilha no topo da tela do Windows 10 e 11: música com letra sincronizada, gravação, clima, agenda, calculadora e bateria dos periféricos. Gratuito. Feito pela Rabbit Developers.", "html": "pt-BR"}, "en": {"loc": "en-US", "wall": "24°  clear sky", "song": "Open Window", "artist": "Low Moon", "rec": "Recording", "city": "São Paulo · clear sky", "hilo": "high 28°  ·  low 17°", "rise": "sunrise 05:31", "set": "sunset 18:44", "wd": "SMTWTFS", "today": "Today", "show": "Show on the island", "expr": "1,280 × 12%", "res": "153.6", "conv": "Convert", "mi": "= 3.11 mi", "lyr": ["the city lights up slowly", "and the radio plays just for us", "leave the window open", "the night comes without asking", "and we sing it once again"], "ev": [["09:00", "Programming class", "#5ac8fa"], ["14:30", "Project meeting", "#bf5af2"], ["19:30", "Gym", "#30d158"]], "mods": ["Music", "Lyrics", "Weather", "Calendar", "Voice"], "mouse": "Mouse", "phones": "Headphones", "ghz": "2.4 GHz", "apps": ["Terminal", "Browser", "Notes", "Music", "Files", "Photos"], "title": "Nenu for Windows", "desc": "Nenu is an island at the top of the screen for Windows 10 and 11: music with synced lyrics, recording, weather, calendar, calculator and peripheral battery. Free. Made by Rabbit Developers.", "html": "en"}, "es": {"loc": "es-ES", "wall": "24°  cielo despejado", "song": "Ventana Abierta", "artist": "Luna Baja", "rec": "Grabando", "city": "São Paulo · cielo despejado", "hilo": "máx 28°  ·  mín 17°", "rise": "amanecer 05:31", "set": "atardecer 18:44", "wd": "DLMMJVS", "today": "Hoy", "show": "Mostrar en la isla", "expr": "1.280 × 12%", "res": "153,6", "conv": "Convertir", "mi": "= 3,11 mi", "lyr": ["la ciudad se enciende despacio", "y la radio suena solo para nosotros", "deja la ventana abierta", "que la noche llega sin pedir", "y cantamos otra vez"], "ev": [["09:00", "Clase de programación", "#5ac8fa"], ["14:30", "Reunión del proyecto", "#bf5af2"], ["19:30", "Gimnasio", "#30d158"]], "mods": ["Música", "Letras", "Clima", "Agenda", "Voz"], "mouse": "Ratón", "phones": "Auriculares", "ghz": "2,4 GHz", "apps": ["Terminal", "Navegador", "Notas", "Música", "Archivos", "Fotos"], "title": "Nenu para Windows", "desc": "Nenu es una isla en la parte superior de la pantalla de Windows 10 y 11: música con letra sincronizada, grabación, clima, agenda, calculadora y batería de los periféricos. Gratis. Hecho por Rabbit Developers.", "html": "es"}};
+const LANGS=['pt','en','es'];
+function pickLang(){
+ try{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q}catch(e){}
+ try{const s=localStorage.getItem('nenu-lang');if(LANGS.includes(s))return s}catch(e){}
+ const n=(navigator.languages&&navigator.languages[0]||navigator.language||'pt').slice(0,2).toLowerCase();
+ return LANGS.includes(n)?n:'en';
+}
+let LANG=pickLang(),TX=TXS[LANG];
 
 /* cores dentro das telas: azul só no que é ação ou progresso; o resto neutro */
 const P={a:'#2997ff',b:'#d2d2d7',on:'#fff'};
@@ -431,10 +451,10 @@ function rr(c,x,y,w,h,r){r=Math.min(r,h/2,w/2);c.beginPath();c.moveTo(x+r,y);c.a
 function dot(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
 function mark(c,cx,cy,r){const w=r*2.1,h=r*.82;c.save();c.fillStyle='#000';rr(c,cx-w/2,cy-h/2,w,h,h/2);c.fill();c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1.5;c.stroke();
  c.fillStyle='#f5f5f7';dot(c,cx-w/2+h*.55,cy,h*.22);c.fillStyle='#86868b';[.5,.85,.4].forEach((k,i)=>{const bh=h*.55*k+h*.12;rr(c,cx+w/2-h*1.25+i*h*.3,cy-bh/2,h*.14,bh,h*.07);c.fill()});c.restore()}
-const hhmm=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const hhmm=()=>new Date().toLocaleTimeString(TX.loc,{hour:'2-digit',minute:'2-digit'});
 
 const wall=document.createElement('canvas');wall.width=SW;wall.height=SH;
-{const x=wall.getContext('2d');
+function paintWall(){const x=wall.getContext('2d');
  const gr=x.createLinearGradient(0,0,SW,SH);gr.addColorStop(0,'#0b0c0f');gr.addColorStop(1,'#16181d');x.fillStyle=gr;x.fillRect(0,0,SW,SH);
  x.lineWidth=1.4;
  for(let k=0;k<14;k++){x.strokeStyle=k%4===0?'rgba(168,236,255,.13)':'rgba(255,255,255,.045)';x.beginPath();
@@ -450,16 +470,15 @@ const wall=document.createElement('canvas');wall.width=SW;wall.height=SH;
  const ic=[null,'#2997ff','#f5f5f7','#86868b','#30d158','#6e6e73','#d2d2d7'];
  ic.forEach((col,i)=>{const px=SW/2-(ic.length*56)/2+i*56+8;x.fillStyle='rgba(255,255,255,.07)';rr(x,px,SH-54,44,44,10);x.fill();
   if(!col){mark(x,px+22,SH-32,15)}else{x.fillStyle=col;rr(x,px+11,SH-43,22,22,6);x.fill()}});
- x.fillStyle='rgba(255,255,255,.75)';x.font='500 18px Inter, sans-serif';x.fillText('24°  céu limpo',24,SH-26);
+ x.fillStyle='rgba(255,255,255,.75)';x.font='500 18px Inter, sans-serif';x.fillText(TX.wall,24,SH-26);
 }
+paintWall();
 
 const SIZES={idle:[250,48],music:[720,230],voice:[480,104],weather:[600,200],calendar:[640,250],custom:[640,122],calc:[600,150],battery:[560,140],apps:[620,150],volume:[460,96]};
 const sp=v=>({x:v,v:0,t:v});
 const isl={w:sp(250),h:sp(48),a:1,st:'idle'};
 function step(s,dt){s.v+=(s.t-s.x)*190*dt;s.v*=Math.exp(-17*dt);s.x+=s.v*dt}
 
-const LYR=['a cidade acende devagar','e o rádio toca só pra nós','deixa a janela aberta','que a noite chega sem pedir','e a gente canta outra vez'];
-const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const GRAY='#86868b';
 
 const DRAW={
@@ -469,8 +488,8 @@ const DRAW={
   const as=h-48,ax=x+24,ay=y+24;const gr=g.createLinearGradient(ax,ay,ax+as,ay+as);gr.addColorStop(0,'#5ac8fa');gr.addColorStop(1,'#5e5ce6');
   g.fillStyle=gr;rr(g,ax,ay,as,as,20);g.fill();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;for(let r2=1;r2<5;r2++){g.beginPath();g.arc(ax+as/2,ay+as/2,as*.1*r2+((t*14)%(as*.1)),0,7);g.globalAlpha=GA*(.5-r2*.1);g.stroke()}g.globalAlpha=GA;
   const mx=ax+as+26,pw=210;
-  g.fillStyle='#fff';g.font=F(700,26);g.fillText('Janela Aberta',mx,y+64,pw);
-  g.fillStyle=GRAY;g.font=F(500,19);g.fillText('Lua Baixa',mx,y+94);
+  g.fillStyle='#fff';g.font=F(700,26);g.fillText(TX.song,mx,y+64,pw);
+  g.fillStyle=GRAY;g.font=F(500,19);g.fillText(TX.artist,mx,y+94);
   const fr=(t*.03)%1;g.fillStyle='rgba(255,255,255,.18)';rr(g,mx,y+120,pw,6,3);g.fill();g.fillStyle='#8fb8ff';rr(g,mx,y+120,pw*fr,6,3);g.fill();
   g.font=F(500,14);g.fillStyle=GRAY;const s=Math.floor(fr*221);g.fillText(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),mx,y+148);g.textAlign='right';g.fillText('3:41',mx+pw,y+148);g.textAlign='left';
   const by=y+184,bc=mx+pw/2;g.fillStyle='#fff';
@@ -478,12 +497,12 @@ const DRAW={
   rr(g,bc-9,by-12,6,24,2);g.fill();rr(g,bc+3,by-12,6,24,2);g.fill();
   const lx=mx+pw+34;g.fillStyle='rgba(255,255,255,.08)';g.fillRect(lx-17,y+30,1.5,h-60);
   const d=t/2.6,k=Math.floor(d),f=sstep(0,.35,d%1),cy=y+h/2+6;
-  for(let j=-2;j<=2;j++){const s2=j+1-f,c2=Math.max(0,1-Math.abs(s2)),idx=((k+j)%LYR.length+LYR.length)%LYR.length;
-   g.globalAlpha=GA*(.28+.72*c2);g.fillStyle=c2>.5?'#fff':'#d2d2d7';g.font=F(c2>.5?700:500,17+5*c2);g.fillText(LYR[idx],lx,cy+s2*42,x+w-lx-24)}
+  for(let j=-2;j<=2;j++){const s2=j+1-f,c2=Math.max(0,1-Math.abs(s2)),idx=((k+j)%TX.lyr.length+TX.lyr.length)%TX.lyr.length;
+   g.globalAlpha=GA*(.28+.72*c2);g.fillStyle=c2>.5?'#fff':'#d2d2d7';g.font=F(c2>.5?700:500,17+5*c2);g.fillText(TX.lyr[idx],lx,cy+s2*42,x+w-lx-24)}
   g.globalAlpha=GA},
  voice(x,y,w,h,t){const cy=y+h/2,pu=.5+.5*Math.sin(t*5);
   g.fillStyle='rgba(255,69,58,'+(.15+.25*pu)+')';dot(g,x+44,cy,20+4*pu);g.fillStyle=REC;dot(g,x+44,cy,11);
-  g.fillStyle='#fff';g.font=F(700,21);g.fillText('Gravando',x+78,cy-4);
+  g.fillStyle='#fff';g.font=F(700,21);g.fillText(TX.rec,x+78,cy-4);
   const s=Math.floor(t)%600;g.fillStyle=GRAY;g.font=F(500,16);g.fillText(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),x+78,cy+20);
   const bx=x+210,bw=x+w-34-bx,N=30,u=bw/N;
   for(let i=0;i<N;i++){const a=Math.abs(Math.sin(t*6+i*.55)*Math.sin(t*2.3+i*1.7)),bh=6+(h-44)*a;
@@ -493,8 +512,8 @@ const DRAW={
   for(let i=0;i<8;i++){const a=t*.5+i*Math.PI/4;g.beginPath();g.moveTo(sx+Math.cos(a)*32,sy+Math.sin(a)*32);g.lineTo(sx+Math.cos(a)*42,sy+Math.sin(a)*42);g.stroke()}
   g.fillStyle=SUN;dot(g,sx,sy,24);
   g.fillStyle='#fff';g.font=F(700,58);g.fillText('24°',x+120,y+92);
-  g.fillStyle='#e8e8ed';g.font=F(600,18);g.fillText('São Paulo · céu limpo',x+30,y+146);
-  g.fillStyle=GRAY;g.font=F(500,16);g.fillText('máx 28°  ·  mín 17°',x+30,y+174);
+  g.fillStyle='#e8e8ed';g.font=F(600,18);g.fillText(TX.city,x+30,y+146);
+  g.fillStyle=GRAY;g.font=F(500,16);g.fillText(TX.hilo,x+30,y+174);
   const cx=x+w-150,cy=y+h-50,R=108;
   g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=2;g.beginPath();g.moveTo(cx-R-16,cy);g.lineTo(cx+R+16,cy);g.stroke();
   g.setLineDash([5,8]);g.strokeStyle='rgba(255,255,255,.3)';g.beginPath();g.arc(cx,cy,R,Math.PI,0);g.stroke();g.setLineDash([]);
@@ -502,38 +521,38 @@ const DRAW={
   g.strokeStyle=SUN;g.lineWidth=4;g.beginPath();g.arc(cx,cy,R,Math.PI,an);g.stroke();
   const px=cx+Math.cos(an)*R,py=cy+Math.sin(an)*R,rg=g.createRadialGradient(px,py,0,px,py,26);rg.addColorStop(0,'rgba(255,210,122,.9)');rg.addColorStop(1,'rgba(255,210,122,0)');
   g.fillStyle=rg;dot(g,px,py,26);g.fillStyle='#fff3d6';dot(g,px,py,9);
-  g.font=F(600,15);g.fillStyle=GRAY;g.textAlign='center';g.fillText('nascer 05:31',cx-R,cy+28);g.fillText('pôr 18:44',cx+R,cy+28);g.textAlign='left'},
+  g.font=F(600,15);g.fillStyle=GRAY;g.textAlign='center';g.fillText(TX.rise,cx-R,cy+28);g.fillText(TX.set,cx+R,cy+28);g.textAlign='left'},
  calendar(x,y,w,h,t){
   const d=new Date(),Y=d.getFullYear(),M=d.getMonth(),td=d.getDate(),f0=new Date(Y,M,1).getDay(),nd=new Date(Y,M+1,0).getDate(),cw=34;
-  g.fillStyle='#fff';g.font=F(700,22);g.fillText(MES[M][0].toUpperCase()+MES[M].slice(1)+' '+Y,x+28,y+46);
-  g.textAlign='center';g.font=F(600,13);g.fillStyle=GRAY;'DSTQQSS'.split('').forEach((c,i)=>g.fillText(c,x+28+i*cw+cw/2,y+76));
+  g.fillStyle='#fff';g.font=F(700,22);g.fillText((m=>m[0].toUpperCase()+m.slice(1))(new Date(Y,M,1).toLocaleDateString(TX.loc,{month:'long'}))+' '+Y,x+28,y+46);
+  g.textAlign='center';g.font=F(600,13);g.fillStyle=GRAY;TX.wd.split('').forEach((c,i)=>g.fillText(c,x+28+i*cw+cw/2,y+76));
   g.font=F(500,14);
   for(let n=1;n<=nd;n++){const ix=f0+n-1,cx=x+28+(ix%7)*cw+cw/2,cy=y+102+Math.floor(ix/7)*23;
    if(n===td){g.fillStyle=P.a;dot(g,cx,cy-5,13);g.fillStyle=P.on}else g.fillStyle=ix%7===0?'#6e6e73':'#e8e8ed';g.fillText(n,cx,cy)}
   g.textAlign='left';const ex=x+310;
   g.fillStyle='rgba(255,255,255,.08)';g.fillRect(ex-24,y+30,1.5,h-60);
-  g.fillStyle='#fff';g.font=F(700,20);g.fillText('Hoje',ex,y+46);
-  [['09:00','Aula de programação','#5ac8fa'],['14:30','Reunião do projeto','#bf5af2'],['19:30','Academia','#30d158']].forEach(([hr,tt,col],i)=>{
+  g.fillStyle='#fff';g.font=F(700,20);g.fillText(TX.today,ex,y+46);
+  TX.ev.forEach(([hr,tt,col],i)=>{
    const ey=y+70+i*56;g.globalAlpha=GA*(i===Math.floor(t/1.6)%3?1:.7);g.fillStyle=col;rr(g,ex,ey,5,44,3);g.fill();
    g.fillStyle=GRAY;g.font=F(600,14);g.fillText(hr,ex+18,ey+16);g.fillStyle='#fff';g.font=F(600,18);g.fillText(tt,ex+18,ey+39,w-(ex-x)-44)});
   g.globalAlpha=GA},
  custom(x,y,w,h,t){
-  g.fillStyle=GRAY;g.font=F(600,15);g.fillText('Mostrar na ilha',x+28,y+34);
-  const N=['Música','Letras','Clima','Agenda','Voz'],base=[1,1,1,0,1],k=Math.floor(t/1.1)%5;let cx=x+28;
+  g.fillStyle=GRAY;g.font=F(600,15);g.fillText(TX.show,x+28,y+34);
+  const N=TX.mods,base=[1,1,1,0,1],k=Math.floor(t/1.1)%5;let cx=x+28;
   N.forEach((n,i)=>{const on=base[i]^(i===k?1:0);g.font=F(600,16);const cw=g.measureText(n).width+52;
    if(on){g.fillStyle='#f5f5f7';rr(g,cx,y+52,cw,44,22);g.fill();g.fillStyle='#000'}else{g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=2;rr(g,cx,y+52,cw,44,22);g.stroke();g.fillStyle=GRAY}
    dot(g,cx+20,y+74,5);g.fillText(n,cx+34,y+80);cx+=cw+10})},
  calc(x,y,w,h,t){
-  g.fillStyle=GRAY;g.font=F(500,18);g.fillText('1.280 × 12%',x+32,y+50);
-  g.fillStyle='#fff';g.font=F(700,56);g.fillText('153,6',x+32,y+114);
-  if(Math.sin(t*5)>0){const cw=g.measureText('153,6').width;g.fillStyle=P.a;g.fillRect(x+40+cw,y+72,3,48)}
+  g.fillStyle=GRAY;g.font=F(500,18);g.fillText(TX.expr,x+32,y+50);
+  g.fillStyle='#fff';g.font=F(700,56);g.fillText(TX.res,x+32,y+114);
+  if(Math.sin(t*5)>0){const cw=g.measureText(TX.res).width;g.fillStyle=P.a;g.fillRect(x+40+cw,y+72,3,48)}
   const rx=x+w-220;g.fillStyle='rgba(255,255,255,.08)';g.fillRect(rx-28,y+28,1.5,h-56);
-  g.fillStyle=GRAY;g.font=F(600,14);g.fillText('Converter',rx,y+48);
+  g.fillStyle=GRAY;g.font=F(600,14);g.fillText(TX.conv,rx,y+48);
   g.fillStyle='#fff';g.font=F(600,24);g.fillText('5 km',rx,y+86);
-  g.fillStyle='#e8e8ed';g.font=F(600,24);g.fillText('= 3,11 mi',rx,y+120)},
+  g.fillStyle='#e8e8ed';g.font=F(600,24);g.fillText(TX.mi,rx,y+120)},
  battery(x,y,w,h,t){
   const k=reduce?1:sstep(0,1.4,t%9);
-  [['Mouse',.72,'2,4 GHz'],['Fone',.9,'Bluetooth']].forEach(([n,v,sub],i)=>{const cx=x+82+i*262,cy=y+h/2,R=42;
+  [[TX.mouse,.72,TX.ghz],[TX.phones,.9,'Bluetooth']].forEach(([n,v,sub],i)=>{const cx=x+82+i*262,cy=y+h/2,R=42;
    g.lineWidth=8;g.lineCap='round';g.strokeStyle='rgba(255,255,255,.12)';g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
    g.strokeStyle=OK;g.beginPath();g.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*v*k);g.stroke();
    g.fillStyle='#fff';g.font=F(700,21);g.textAlign='center';g.fillText(Math.round(v*100*k)+'%',cx,cy+8);g.textAlign='left';
@@ -549,7 +568,7 @@ const DRAW={
   const col=['#3a3a3c','#0a84ff','#ff9f0a','#ff375f','#5e5ce6','#30d158'];
   for(let i=0;i<n;i++){const px=x+28+i*(s+gap),py=y+(h-s)/2-10,up=i===k&&!reduce?-6*Math.sin(((t%1.3)/1.3)*Math.PI):0;
    g.fillStyle=col[i];rr(g,px,py+up,s,s,16);g.fill();glyph[i](px+s/2,py+s/2+up);
-   g.fillStyle=i===k?'#fff':GRAY;g.font=F(500,13);g.textAlign='center';g.fillText(['Terminal','Navegador','Notas','Música','Arquivos','Fotos'][i],px+s/2,py+s+24);g.textAlign='left'}},
+   g.fillStyle=i===k?'#fff':GRAY;g.font=F(500,13);g.textAlign='center';g.fillText(TX.apps[i],px+s/2,py+s+24);g.textAlign='left'}},
  volume(x,y,w,h,t){
   const cy=y+h/2,v=reduce?.64:.45+.3*(.5+.5*Math.sin(t*1.1));
   g.fillStyle='#fff';g.fillRect(x+30,cy-8,9,16);g.beginPath();g.moveTo(x+39,cy-8);g.lineTo(x+52,cy-18);g.lineTo(x+52,cy+18);g.lineTo(x+39,cy+8);g.fill();
@@ -698,6 +717,24 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+/* ---------- traduções da página ---------- */
+const DOM={"Recursos": {"en": "Features", "es": "Funciones"}, "Baixar": {"en": "Download", "es": "Descargar"}, "Música": {"en": "Music", "es": "Música"}, "Números": {"en": "Numbers", "es": "Números"}, "Nenu para Windows": {"en": "Nenu for Windows", "es": "Nenu para Windows"}, "Tudo à vista.<br>Nada no caminho.": {"en": "Everything in view.<br>Nothing in the way.", "es": "Todo a la vista.<br>Nada en el camino."}, "Gratuito<span>Windows 10 e 11, 64 bits</span>": {"en": "Free<span>Windows 10 and 11, 64-bit</span>", "es": "Gratis<span>Windows 10 y 11, 64 bits</span>"}, "A letra chega antes do refrão.": {"en": "The lyrics arrive before the chorus.", "es": "La letra llega antes del estribillo."}, "Com qualquer player do Windows tocando, a ilha se abre com <b>capa, controles e a letra sincronizada</b>, linha por linha. A cor da barra vem da capa do álbum.": {"en": "With any Windows player going, the island opens with <b>album art, controls and synced lyrics</b>, line by line. The bar takes its color from the album cover.", "es": "Con cualquier reproductor de Windows sonando, la isla se abre con <b>portada, controles y la letra sincronizada</b>, línea por línea. El color de la barra viene de la portada del álbum."}, "Gravação": {"en": "Recording", "es": "Grabación"}, "Grave a ideia antes que ela fuja.": {"en": "Capture the idea before it slips away.", "es": "Graba la idea antes de que se escape."}, "Um clique e a ilha vira gravador, com <b>a onda sonora ao vivo</b> e o tempo correndo. Você continua no que estava fazendo.": {"en": "One click and the island becomes a recorder, with <b>a live waveform</b> and the clock running. You stay on what you were doing.", "es": "Un clic y la isla se convierte en grabadora, con <b>la onda de sonido en vivo</b> y el tiempo corriendo. Sigues con lo que estabas haciendo."}, "Clima": {"en": "Weather", "es": "Clima"}, "O céu de hoje, em uma olhada.": {"en": "Today's sky, at a glance.", "es": "El cielo de hoy, de un vistazo."}, "Temperatura, máxima e mínima e <b>o caminho do sol</b> entre o nascer e o pôr, sem sair do que você está fazendo.": {"en": "Temperature, highs and lows and <b>the path of the sun</b> from sunrise to sunset, without leaving what you're doing.", "es": "Temperatura, máxima y mínima y <b>el recorrido del sol</b> del amanecer al atardecer, sin dejar lo que estás haciendo."}, "Agenda": {"en": "Calendar", "es": "Agenda"}, "A reunião te chama. Não o contrário.": {"en": "The meeting finds you. Not the other way around.", "es": "La reunión te encuentra. No al revés."}, "O mês e os próximos compromissos do <b>Google Agenda, Outlook, Notion e Todoist</b> numa faixa da tela. E dá para criar uma tarefa direto da ilha.": {"en": "The month and your next events from <b>Google Calendar, Outlook, Notion and Todoist</b> in one strip of the screen. And you can create a task right from the island.", "es": "El mes y tus próximos compromisos de <b>Google Calendar, Outlook, Notion y Todoist</b> en una franja de la pantalla. Y puedes crear una tarea directo desde la isla."}, "Pequena por fora. Cheia por dentro.": {"en": "Small on the outside. Full on the inside.", "es": "Pequeña por fuera. Llena por dentro."}, "Em repouso, o Nenu é <b>uma pílula preta no topo da tela</b>. Quando algo acontece, ela se abre no tamanho certo para aquilo e volta a encolher depois, com animação de mola, como um objeto e não como uma janela.": {"en": "At rest, Nenu is <b>a black pill at the top of the screen</b>. When something happens, it opens to just the right size for it and shrinks back afterwards, with spring animation, like an object and not a window.", "es": "En reposo, Nenu es <b>una píldora negra en la parte superior de la pantalla</b>. Cuando algo pasa, se abre al tamaño justo para eso y vuelve a encogerse después, con animación de resorte, como un objeto y no como una ventana."}, "Discreta": {"en": "Discreet", "es": "Discreta"}, "Aparece quando importa.": {"en": "There when it matters.", "es": "Aparece cuando importa."}, "Abriu um app, a ilha <b>sobe e sai da frente</b>. Para chamá-la de volta, leve o cursor ao topo e gire a roda do mouse. Em jogos e vídeos em tela cheia, <b>ela se esconde sozinha</b>. Na área de trabalho vazia, fica à vista.": {"en": "Open an app and the island <b>slides up and out of the way</b>. To bring it back, move the cursor to the top and turn the mouse wheel. In full-screen games and videos, <b>it hides on its own</b>. On an empty desktop, it stays in view.", "es": "Abres una app y la isla <b>sube y se quita del medio</b>. Para traerla de vuelta, lleva el cursor arriba y gira la rueda del ratón. En juegos y videos a pantalla completa, <b>se esconde sola</b>. En el escritorio vacío, queda a la vista."}, "Mais coisas cabem no topo.": {"en": "More fits at the top.", "es": "Más cosas caben arriba."}, "Ver todas as versões ›": {"en": "See all versions ›", "es": "Ver todas las versiones ›"}, "<b>Calculadora rápida.</b> Contas, porcentagem e conversão de unidades e moedas, com o resultado ali no topo.": {"en": "<b>Quick calculator.</b> Math, percentages and unit and currency conversion, with the result right at the top.", "es": "<b>Calculadora rápida.</b> Cuentas, porcentajes y conversión de unidades y monedas, con el resultado ahí arriba."}, "<b>Bateria dos periféricos.</b> Mouse e fone Bluetooth com a carga à vista na aba Sistema, sem abrir outro programa.": {"en": "<b>Peripheral battery.</b> Mouse and Bluetooth headphones with their charge in view on the System tab, without opening another program.", "es": "<b>Batería de los periféricos.</b> Ratón y auriculares Bluetooth con la carga a la vista en la pestaña Sistema, sin abrir otro programa."}, "<b>Apps rápidos.</b> Seus atalhos numa fileira, e você escolhe quais aparecem.": {"en": "<b>Quick apps.</b> Your shortcuts in a row, and you pick which ones show up.", "es": "<b>Apps rápidas.</b> Tus accesos directos en una fila, y tú eliges cuáles aparecen."}, "<b>Volume e brilho.</b> Mexeu no teclado, a ilha mostra o nível na hora.": {"en": "<b>Volume and brightness.</b> Press a key and the island shows the level right away.", "es": "<b>Volumen y brillo.</b> Tocas el teclado y la isla muestra el nivel al instante."}, "<b>Do seu jeito.</b> Ligue e desligue cada módulo, escolha o lado da tela e ajuste fonte e cor da letra.": {"en": "<b>Your way.</b> Turn each module on or off, choose the side of the screen and set the lyrics font and color.", "es": "<b>A tu manera.</b> Activa y desactiva cada módulo, elige el lado de la pantalla y ajusta la fuente y el color de la letra."}, "Pequena no tamanho.<br>Grande na lista.": {"en": "Small in size.<br>Big on features.", "es": "Pequeña en tamaño.<br>Grande en funciones."}, "Notas de cada versão ›": {"en": "Release notes ›", "es": "Notas de cada versión ›"}, "Grátis": {"en": "Free", "es": "Gratis"}, "Para baixar e usar.": {"en": "To download and use.", "es": "Para descargar y usar."}, "Sobe e sai da frente quando você abre um app.": {"en": "Slides out of the way when you open an app.", "es": "Se quita del medio cuando abres una app."}, "lados do topo para ela morar: esquerda, centro ou direita.": {"en": "spots at the top for it to live: left, center or right.", "es": "lugares arriba para vivir: izquierda, centro o derecha."}, "agendas numa ilha só: Google, Outlook, Notion e Todoist.": {"en": "calendars on one island: Google, Outlook, Notion and Todoist.", "es": "agendas en una sola isla: Google, Outlook, Notion y Todoist."}, "Bateria do mouse e do fone, na aba Sistema.": {"en": "Mouse and headphone battery, on the System tab.", "es": "Batería del ratón y los auriculares, en la pestaña Sistema."}, "idiomas: português, inglês e espanhol.": {"en": "languages: Portuguese, English and Spanish.", "es": "idiomas: portugués, inglés y español."}, "Escolha como instalar.": {"en": "Choose how to install.", "es": "Elige cómo instalar."}, "Todas as versões ›": {"en": "All versions ›", "es": "Todas las versiones ›"}, "Recomendado": {"en": "Recommended", "es": "Recomendado"}, "Instalador": {"en": "Installer", "es": "Instalador"}, "Instala para o seu usuário, com atalho no menu Iniciar e desinstalador do Windows.": {"en": "Installs for your user, with a Start menu shortcut and a Windows uninstaller.", "es": "Se instala para tu usuario, con acceso en el menú Inicio y desinstalador de Windows."}, "Arquivo <b style=\"color:#1d1d1f\">Nenu Setup .exe</b>": {"en": "File <b style=\"color:#1d1d1f\">Nenu Setup .exe</b>", "es": "Archivo <b style=\"color:#1d1d1f\">Nenu Setup .exe</b>"}, "Sem instalar": {"en": "No install", "es": "Sin instalar"}, "Portátil": {"en": "Portable", "es": "Portátil"}, "Um único arquivo que roda direto, de qualquer pasta ou pendrive. Bom para experimentar.": {"en": "A single file that runs as is, from any folder or USB drive. Good for trying it out.", "es": "Un único archivo que se ejecuta directo, desde cualquier carpeta o pendrive. Bueno para probar."}, "Arquivo <b style=\"color:#1d1d1f\">Nenu .exe</b>": {"en": "File <b style=\"color:#1d1d1f\">Nenu .exe</b>", "es": "Archivo <b style=\"color:#1d1d1f\">Nenu .exe</b>"}, "Primeira vez": {"en": "First time", "es": "Primera vez"}, "O Windows avisou?": {"en": "Did Windows warn you?", "es": "¿Windows te avisó?"}, "O app ainda não tem assinatura digital. Em “O Windows protegeu o computador”, clique em <b style=\"color:#1d1d1f\">Mais informações</b> e depois em <b style=\"color:#1d1d1f\">Executar assim mesmo</b>.": {"en": "The app isn't digitally signed yet. On “Windows protected your PC”, click <b style=\"color:#1d1d1f\">More info</b> and then <b style=\"color:#1d1d1f\">Run anyway</b>.", "es": "La app aún no tiene firma digital. En “Windows protegió su PC”, haz clic en <b style=\"color:#1d1d1f\">Más información</b> y luego en <b style=\"color:#1d1d1f\">Ejecutar de todas formas</b>."}, "Requisitos": {"en": "Requirements", "es": "Requisitos"}, "Windows 10 ou 11": {"en": "Windows 10 or 11", "es": "Windows 10 u 11"}, "Versão de 64 bits. Não precisa de conta nem de cadastro para usar.": {"en": "64-bit version. No account or sign-up needed.", "es": "Versión de 64 bits. No necesitas cuenta ni registro para usarla."}, "Atualizações": {"en": "Updates", "es": "Actualizaciones"}, "Cada versão no GitHub": {"en": "Every version on GitHub", "es": "Cada versión en GitHub"}, "As novas versões saem na página de releases, com a lista do que mudou. <a class=\"tlink\" href=\"https://github.com/Rabbit-Developers/Nenu-releases/releases\">Ver releases ›</a>": {"en": "New versions come out on the releases page, with a list of what changed. <a class=\"tlink\" href=\"https://github.com/Rabbit-Developers/Nenu-releases/releases\">See releases ›</a>", "es": "Las nuevas versiones salen en la página de releases, con la lista de lo que cambió. <a class=\"tlink\" href=\"https://github.com/Rabbit-Developers/Nenu-releases/releases\">Ver releases ›</a>"}, "Explore o Nenu.": {"en": "Explore Nenu.", "es": "Explora Nenu."}, "Música e letras": {"en": "Music and lyrics", "es": "Música y letras"}, "Calculadora e mais": {"en": "Calculator and more", "es": "Calculadora y más"}, "Versão portátil": {"en": "Portable version", "es": "Versión portátil"}, "Todas as versões": {"en": "All versions", "es": "Todas las versiones"}, "Ajuda": {"en": "Help", "es": "Ayuda"}, "Aviso do Windows": {"en": "Windows warning", "es": "Aviso de Windows"}, "Relatar um problema": {"en": "Report a problem", "es": "Reportar un problema"}, "Músicas, letras, compromissos e clima mostrados nesta página são exemplos. A letra sincronizada depende de a faixa ter letra disponível.": {"en": "Songs, lyrics, events and weather shown on this page are examples. Synced lyrics depend on the track having lyrics available.", "es": "Las canciones, letras, compromisos y clima de esta página son ejemplos. La letra sincronizada depende de que la canción tenga letra disponible."}, "Nenu para Windows · <a href=\"https://github.com/Rabbit-Developers/Nenu-releases\">GitHub</a>": {"en": "Nenu for Windows · <a href=\"https://github.com/Rabbit-Developers/Nenu-releases\">GitHub</a>", "es": "Nenu para Windows · <a href=\"https://github.com/Rabbit-Developers/Nenu-releases\">GitHub</a>"}},ARIA={"A ilha aberta tocando música, com capa, controles e letra sincronizada": {"en": "The island open playing music, with album art, controls and synced lyrics", "es": "La isla abierta reproduciendo música, con portada, controles y letra sincronizada"}, "Calculadora na ilha": {"en": "Calculator on the island", "es": "Calculadora en la isla"}, "Bateria do mouse e do fone": {"en": "Mouse and headphone battery", "es": "Batería del ratón y los auriculares"}, "Fileira de apps rápidos": {"en": "Row of quick apps", "es": "Fila de apps rápidas"}, "Indicador de volume": {"en": "Volume indicator", "es": "Indicador de volumen"}, "Escolha do que aparece na ilha": {"en": "Choosing what shows on the island", "es": "Elegir qué aparece en la isla"}, "Anterior": {"en": "Previous", "es": "Anterior"}, "Próximo": {"en": "Next", "es": "Siguiente"}};
+document.querySelectorAll('[data-t]').forEach(el=>{el.dataset.pt=el.innerHTML});
+document.querySelectorAll('[data-ta]').forEach(el=>{el.dataset.pta=el.getAttribute('aria-label')});
+const descEl=document.querySelector('meta[name="description"]');
+function setLang(l,save){
+ LANG=l;TX=TXS[l];
+ document.documentElement.lang=TX.html;document.title=TX.title;if(descEl)descEl.content=TX.desc;
+ document.querySelectorAll('[data-t]').forEach(el=>{const pt=el.dataset.pt;el.innerHTML=l==='pt'?pt:(DOM[pt]&&DOM[pt][l])||pt});
+ document.querySelectorAll('[data-ta]').forEach(el=>{const pt=el.dataset.pta;el.setAttribute('aria-label',l==='pt'?pt:(ARIA[pt]&&ARIA[pt][l])||pt)});
+ document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+ paintWall();planes.forEach(p=>paintPlane(p.ctx,p.st,T||2,p.fill,p.gy));
+ if(save){try{localStorage.setItem('nenu-lang',l)}catch(e){}
+  try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}}
+}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+setLang(LANG,false);
 }
 </script>
 </body>
