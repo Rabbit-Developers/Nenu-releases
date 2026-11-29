@@ -197,6 +197,24 @@ footer a:hover{text-decoration:underline}
 @media(max-width:734px){.gnav nav{gap:18px}}
 .gnav .brand{white-space:nowrap}
 @media(max-width:480px){.gnav nav a[href*="github.com"]{display:none}}
+/* ---------- botão de vidro (Light Glass Button) */
+.gbtn{--mx:50%;--my:50%;--sw:3px;display:inline-flex;position:relative;min-width:80px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.gbtn-face{box-sizing:border-box;flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:12px 30px;border:0;position:relative;z-index:1;overflow:hidden;white-space:nowrap;user-select:none;text-decoration:none;color:#fff;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(20px) saturate(180%) brightness(108%);backdrop-filter:blur(20px) saturate(180%) brightness(108%);font:500 17px/1.2 Inter,var(--text);letter-spacing:-.01em}
+.gbtn-light{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.gbtn-label{position:relative;z-index:1}
+.gbtn-ring{position:absolute;inset:calc(var(--sw) * -1);padding:var(--sw);pointer-events:none;z-index:3;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25));-webkit-backdrop-filter:saturate(220%) brightness(140%);backdrop-filter:saturate(220%) brightness(140%);
+ -webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);-webkit-mask-clip:border-box,content-box;-webkit-mask-composite:xor;mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-clip:border-box,content-box;mask-composite:exclude}
+.gbtn-flare{z-index:4;opacity:0;mix-blend-mode:screen;-webkit-backdrop-filter:none;backdrop-filter:none;--la:0;--lw:30;background:conic-gradient(from calc((var(--la) - var(--lw)) * 1deg),rgba(255,255,255,0) 0deg,#fff calc(var(--lw) * 1deg),rgba(255,255,255,0) calc(var(--lw) * 2deg))}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.gbtn-face{background:rgba(255,255,255,.62);color:#000}}
+
+/* ---------- cursor com etiqueta (User Cursor) */
+html.uc-on,html.uc-on *{cursor:none!important}
+.uc{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.uc-arrow,.uc-label{position:absolute;left:0;top:0;opacity:0;transition:opacity .14s ease;will-change:transform,opacity}
+.uc-arrow{width:20px;height:20px;transform-origin:0 0}
+.uc-arrow svg{display:block;overflow:visible}
+.uc-label{background:#fff;color:#000;border-radius:999px;padding:3.6px 7.2px;box-shadow:0 4px 12px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.08);transform-origin:0 50%;font:600 8.6px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap;letter-spacing:.1px;user-select:none}
+.uc.on .uc-arrow,.uc.on .uc-label{opacity:1}
 </style>
 </head>
 <body id="top">
@@ -245,7 +263,7 @@ footer a:hover{text-decoration:underline}
     </div>
     <div class="platter">
      <p data-t>Gratuito<span>Windows 10 e 11, 64 bits</span></p>
-     <a class="btn" href="#baixar" data-t>Baixar</a>
+     <span class="gbtn"><a class="gbtn-face" href="#baixar"><span class="gbtn-light"></span><span class="gbtn-label" data-t>Baixar</span></a><span class="gbtn-ring"></span><span class="gbtn-ring gbtn-flare"></span></span>
     </div>
    </div>
   </section>
@@ -802,6 +820,80 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+/* ---------- botão de vidro: a luz segue o cursor dentro do vidro e acende a borda do lado por onde ele passa */
+{
+const ROUNDED=38,LIGHT_SIZE=40,SMOOTH=65,FADE=.6,AIM=.18;
+const FALL=[[0,1],[.08,.95],[.18,.85],[.3,.7],[.42,.54],[.55,.38],[.68,.24],[.8,.13],[.9,.06],[.96,.02],[1,0]];
+const stops=a=>FALL.map(([at,k])=>`rgba(255,255,255,${(a*k).toFixed(3)}) ${Math.round(at*100)}%`).join(',');
+const LIGHT=`radial-gradient(circle var(--lr,0px) at var(--mx) var(--my),${stops(.45)}),radial-gradient(circle calc(var(--lr,0px) * 1.9) at var(--mx) var(--my),${stops(.45*.34)})`;
+const c01=v=>v<0?0:v>1?1:v;
+document.querySelectorAll('.gbtn').forEach(root=>{
+ const face=root.querySelector('.gbtn-face'),light=root.querySelector('.gbtn-light'),flare=root.querySelector('.gbtn-flare'),rings=root.querySelectorAll('.gbtn-ring');
+ light.style.background=LIGHT;
+ const sw=parseFloat(getComputedStyle(root).getPropertyValue('--sw'))||3;
+ let W=0,H=0;
+ const measure=()=>{W=face.offsetWidth;H=face.offsetHeight;const r=Math.min(W,H)/2*ROUNDED/100;
+  root.style.borderRadius=face.style.borderRadius=light.style.borderRadius=r+'px';rings.forEach(e=>e.style.borderRadius=(r+sw)+'px');
+  root.style.setProperty('--lr',(Math.max(W,H)*LIGHT_SIZE/100).toFixed(1)+'px')};
+ measure();new ResizeObserver(measure).observe(face);
+ const tgt={x:.5,y:.5,on:0},cur={x:.5,y:.5,on:0};let raf=0,last=0;
+ const paint=()=>{root.style.setProperty('--mx',(cur.x*100).toFixed(2)+'%');root.style.setProperty('--my',(cur.y*100).toFixed(2)+'%');light.style.opacity=cur.on.toFixed(3);
+  const d=c01(Math.max(Math.abs(cur.x-.5),Math.abs(cur.y-.5))*2);let ang=0,half=30;
+  if(W>0&&H>0){const px=cur.x*W,py=cur.y*H,s=Math.max(1,Math.min(W,H)*AIM);
+   const sides=[[px,0,py],[W-px,W,py],[py,px,0],[H-py,px,H]],near=Math.min(...sides.map(v=>v[0]));let wt=0,ax=0,ay=0;
+   for(const[dist,sx,sy]of sides){const k=Math.exp(-(dist-near)/s);wt+=k;ax+=k*sx;ay+=k*sy}
+   const ex=ax/wt-W/2,ey=ay/wt-H/2;ang=Math.atan2(ey,ex)*180/Math.PI+90;
+   half=Math.atan(Math.max(W,H)*LIGHT_SIZE/100*FADE/Math.max(1,Math.hypot(ex,ey)))*180/Math.PI}
+  flare.style.setProperty('--la',ang.toFixed(1));flare.style.setProperty('--lw',Math.max(3,Math.min(70,half)).toFixed(1));flare.style.opacity=c01(cur.on*d*d).toFixed(3)};
+ const tick=t=>{const dt=last?Math.min(.05,(t-last)/1000):1/60;last=t;const k=1-Math.pow(1-(.5-SMOOTH/100*.46),dt*60);
+  cur.x+=(tgt.x-cur.x)*k;cur.y+=(tgt.y-cur.y)*k;cur.on+=(tgt.on-cur.on)*k;paint();
+  if(Math.abs(tgt.x-cur.x)<.001&&Math.abs(tgt.y-cur.y)<.001&&Math.abs(tgt.on-cur.on)<.002&&tgt.on===0){cur.on=0;paint();raf=0;last=0;return}
+  raf=requestAnimationFrame(tick)};
+ const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(tick)}};
+ const at=e=>{const r=face.getBoundingClientRect();return r.width?[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]:null};
+ face.addEventListener('pointerenter',e=>{const p=at(e);if(p){tgt.x=p[0];tgt.y=p[1];if(cur.on===0){cur.x=p[0];cur.y=p[1]}}tgt.on=1;kick()});
+ face.addEventListener('pointermove',e=>{const p=at(e);if(p){tgt.x=p[0];tgt.y=p[1];kick()}});
+ face.addEventListener('pointerleave',e=>{const p=at(e);if(p){tgt.x=p[0];tgt.y=p[1]}tgt.on=0;kick()});
+});
+}
+
+/* ---------- cursor com etiqueta: a seta segue o mouse com mola, a etiqueta vem atrás balançando */
+if(matchMedia('(pointer: fine)').matches){
+ const SIZE=20,OFF={x:SIZE*.9,y:SIZE*.2+6},TILT=25;
+ const box=document.createElement('div');box.className='uc';box.setAttribute('aria-hidden','true');
+ box.innerHTML='<div class="uc-label"></div><div class="uc-arrow"><svg width="20" height="20" viewBox="0 0 28 28" fill="none"><path d="M5 3 L23 14 L14 16 L11 24 Z" fill="#fff" stroke="rgba(0,0,0,0.18)" stroke-width="0.6" stroke-linejoin="round"/></svg></div>';
+ document.body.appendChild(box);document.documentElement.classList.add('uc-on');
+ const arrow=box.querySelector('.uc-arrow'),label=box.querySelector('.uc-label');
+ const YOU={pt:'Você',en:'You',es:'Tú'};
+ const setName=()=>{label.textContent=YOU[(document.documentElement.lang||'pt').slice(0,2)]||'You'};
+ setName();new MutationObserver(setName).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ /* molas: posição da seta, da etiqueta, inclinação e escala do clique */
+ const spring=(k,c,m,v0)=>({x:v0,v:0,t:v0,k,c,m});
+ const ax=spring(380,32,.6,-9999),ay=spring(380,32,.6,-9999),lx=spring(220,26,.7,-9999),ly=spring(220,26,.7,-9999),rot=spring(200,24,.6,0),scl=spring(500,28,.5,1);
+ const all=[ax,ay,lx,ly,rot,scl];
+ const stepS=(s,dt)=>{const a=(-s.k*(s.x-s.t)-s.c*s.v)/s.m;s.v+=a*dt;s.x+=s.v*dt};
+ let raf=0,last=0,prev=null,first=true;
+ const loop=t=>{const dt=last?Math.min(.05,(t-last)/1000):1/60;last=t;
+  const n=Math.ceil(dt/.004);for(let i=0;i<n;i++)all.forEach(s=>stepS(s,dt/n));
+  arrow.style.transform=`translate(${ax.x}px,${ay.x}px) scale(${scl.x})`;
+  label.style.transform=`translate(${lx.x+OFF.x}px,${ly.x+OFF.y}px) rotate(${rot.x}deg) scale(${scl.x})`;
+  if(all.every(s=>Math.abs(s.x-s.t)<.05&&Math.abs(s.v)<.05)){raf=0;last=0;return}
+  raf=requestAnimationFrame(loop)};
+ const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(loop)}};
+ addEventListener('mousemove',e=>{const now=performance.now();let vx=0,vy=0;
+  if(prev){const dt=Math.max(1,now-prev.t);vx=(e.clientX-prev.x)/dt*1000;vy=(e.clientY-prev.y)/dt*1000}
+  prev={x:e.clientX,y:e.clientY,t:now};
+  if(first){first=false;[ax,lx].forEach(s=>s.x=e.clientX);[ay,ly].forEach(s=>s.x=e.clientY)}
+  ax.t=lx.t=e.clientX;ay.t=ly.t=e.clientY;
+  rot.t=(vx===0?0:vx>0?1:-1)*Math.min(1,Math.hypot(vx,vy)/1500)*TILT;
+  box.classList.add('on');kick()},{passive:true});
+ /* parou de mexer: a etiqueta volta a ficar reta */
+ let still=0;addEventListener('mousemove',()=>{clearTimeout(still);still=setTimeout(()=>{rot.t=0;kick()},80)},{passive:true});
+ addEventListener('mousedown',()=>{scl.t=.92;kick()});addEventListener('mouseup',()=>{scl.t=1;kick()});
+ document.addEventListener('mouseleave',()=>{box.classList.remove('on');prev=null;rot.t=0;kick()});
+ document.addEventListener('mouseenter',()=>box.classList.add('on'));
+}
+
 
 /* ---------- traduções da página ---------- */
 const DOM={"Recursos": {"en": "Features", "es": "Funciones"}, "Baixar": {"en": "Download", "es": "Descargar"}, "Música": {"en": "Music", "es": "Música"}, "Números": {"en": "Numbers", "es": "Números"}, "Nenu para Windows": {"en": "Nenu for Windows", "es": "Nenu para Windows"}, "Tudo à vista.<br>Nada no caminho.": {"en": "Everything in view.<br>Nothing in the way.", "es": "Todo a la vista.<br>Nada en el camino."}, "Gratuito<span>Windows 10 e 11, 64 bits</span>": {"en": "Free<span>Windows 10 and 11, 64-bit</span>", "es": "Gratis<span>Windows 10 y 11, 64 bits</span>"}, "A letra chega antes do refrão.": {"en": "The lyrics arrive before the chorus.", "es": "La letra llega antes del estribillo."}, "Com qualquer player do Windows tocando, a ilha se abre com <b>capa, controles e a letra sincronizada</b>, linha por linha. A cor da barra vem da capa do álbum.": {"en": "With any Windows player going, the island opens with <b>album art, controls and synced lyrics</b>, line by line. The bar takes its color from the album cover.", "es": "Con cualquier reproductor de Windows sonando, la isla se abre con <b>portada, controles y la letra sincronizada</b>, línea por línea. El color de la barra viene de la portada del álbum."}, "Gravação": {"en": "Recording", "es": "Grabación"}, "Grave a ideia antes que ela fuja.": {"en": "Capture the idea before it slips away.", "es": "Graba la idea antes de que se escape."}, "Um clique e a ilha vira gravador, com <b>a onda sonora ao vivo</b> e o tempo correndo. Você continua no que estava fazendo.": {"en": "One click and the island becomes a recorder, with <b>a live waveform</b> and the clock running. You stay on what you were doing.", "es": "Un clic y la isla se convierte en grabadora, con <b>la onda de sonido en vivo</b> y el tiempo corriendo. Sigues con lo que estabas haciendo."}, "Clima": {"en": "Weather", "es": "Clima"}, "O céu de hoje, em uma olhada.": {"en": "Today's sky, at a glance.", "es": "El cielo de hoy, de un vistazo."}, "Temperatura, máxima e mínima e <b>o caminho do sol</b> entre o nascer e o pôr, sem sair do que você está fazendo.": {"en": "Temperature, highs and lows and <b>the path of the sun</b> from sunrise to sunset, without leaving what you're doing.", "es": "Temperatura, máxima y mínima y <b>el recorrido del sol</b> del amanecer al atardecer, sin dejar lo que estás haciendo."}, "Agenda": {"en": "Calendar", "es": "Agenda"}, "A reunião te chama. Não o contrário.": {"en": "The meeting finds you. Not the other way around.", "es": "La reunión te encuentra. No al revés."}, "O mês e os próximos compromissos do <b>Google Agenda, Outlook, Notion e Todoist</b> numa faixa da tela. E dá para criar uma tarefa direto da ilha.": {"en": "The month and your next events from <b>Google Calendar, Outlook, Notion and Todoist</b> in one strip of the screen. And you can create a task right from the island.", "es": "El mes y tus próximos compromisos de <b>Google Calendar, Outlook, Notion y Todoist</b> en una franja de la pantalla. Y puedes crear una tarea directo desde la isla."}, "Pequena por fora. Cheia por dentro.": {"en": "Small on the outside. Full on the inside.", "es": "Pequeña por fuera. Llena por dentro."}, "Em repouso, o Nenu é <b>uma pílula preta no topo da tela</b>. Quando algo acontece, ela se abre no tamanho certo para aquilo e volta a encolher depois, com animação de mola, como um objeto e não como uma janela.": {"en": "At rest, Nenu is <b>a black pill at the top of the screen</b>. When something happens, it opens to just the right size for it and shrinks back afterwards, with spring animation, like an object and not a window.", "es": "En reposo, Nenu es <b>una píldora negra en la parte superior de la pantalla</b>. Cuando algo pasa, se abre al tamaño justo para eso y vuelve a encogerse después, con animación de resorte, como un objeto y no como una ventana."}, "Discreta": {"en": "Discreet", "es": "Discreta"}, "Aparece quando importa.": {"en": "There when it matters.", "es": "Aparece cuando importa."}, "Abriu um app, a ilha <b>sobe e sai da frente</b>. Para chamá-la de volta, leve o cursor ao topo e gire a roda do mouse. Em jogos e vídeos em tela cheia, <b>ela se esconde sozinha</b>. Na área de trabalho vazia, fica à vista.": {"en": "Open an app and the island <b>slides up and out of the way</b>. To bring it back, move the cursor to the top and turn the mouse wheel. In full-screen games and videos, <b>it hides on its own</b>. On an empty desktop, it stays in view.", "es": "Abres una app y la isla <b>sube y se quita del medio</b>. Para traerla de vuelta, lleva el cursor arriba y gira la rueda del ratón. En juegos y videos a pantalla completa, <b>se esconde sola</b>. En el escritorio vacío, queda a la vista."}, "Mais coisas cabem no topo.": {"en": "More fits at the top.", "es": "Más cosas caben arriba."}, "Ver todas as versões ›": {"en": "See all versions ›", "es": "Ver todas las versiones ›"}, "<b>Calculadora rápida.</b> Contas, porcentagem e conversão de unidades e moedas, com o resultado ali no topo.": {"en": "<b>Quick calculator.</b> Math, percentages and unit and currency conversion, with the result right at the top.", "es": "<b>Calculadora rápida.</b> Cuentas, porcentajes y conversión de unidades y monedas, con el resultado ahí arriba."}, "<b>Bateria dos periféricos.</b> Mouse e fone Bluetooth com a carga à vista na aba Sistema, sem abrir outro programa.": {"en": "<b>Peripheral battery.</b> Mouse and Bluetooth headphones with their charge in view on the System tab, without opening another program.", "es": "<b>Batería de los periféricos.</b> Ratón y auriculares Bluetooth con la carga a la vista en la pestaña Sistema, sin abrir otro programa."}, "<b>Apps rápidos.</b> Seus atalhos numa fileira, e você escolhe quais aparecem.": {"en": "<b>Quick apps.</b> Your shortcuts in a row, and you pick which ones show up.", "es": "<b>Apps rápidas.</b> Tus accesos directos en una fila, y tú eliges cuáles aparecen."}, "<b>Volume e brilho.</b> Mexeu no teclado, a ilha mostra o nível na hora.": {"en": "<b>Volume and brightness.</b> Press a key and the island shows the level right away.", "es": "<b>Volumen y brillo.</b> Tocas el teclado y la isla muestra el nivel al instante."}, "<b>Do seu jeito.</b> Ligue e desligue cada módulo, escolha o lado da tela e ajuste fonte e cor da letra.": {"en": "<b>Your way.</b> Turn each module on or off, choose the side of the screen and set the lyrics font and color.", "es": "<b>A tu manera.</b> Activa y desactiva cada módulo, elige el lado de la pantalla y ajusta la fuente y el color de la letra."}, "Pequena no tamanho.<br>Grande na lista.": {"en": "Small in size.<br>Big on features.", "es": "Pequeña en tamaño.<br>Grande en funciones."}, "Notas de cada versão ›": {"en": "Release notes ›", "es": "Notas de cada versión ›"}, "Grátis": {"en": "Free", "es": "Gratis"}, "Para baixar e usar.": {"en": "To download and use.", "es": "Para descargar y usar."}, "Sobe e sai da frente quando você abre um app.": {"en": "Slides out of the way when you open an app.", "es": "Se quita del medio cuando abres una app."}, "lados do topo para ela morar: esquerda, centro ou direita.": {"en": "spots at the top for it to live: left, center or right.", "es": "lugares arriba para vivir: izquierda, centro o derecha."}, "agendas numa ilha só: Google, Outlook, Notion e Todoist.": {"en": "calendars on one island: Google, Outlook, Notion and Todoist.", "es": "agendas en una sola isla: Google, Outlook, Notion y Todoist."}, "Bateria do mouse e do fone, na aba Sistema.": {"en": "Mouse and headphone battery, on the System tab.", "es": "Batería del ratón y los auriculares, en la pestaña Sistema."}, "idiomas: português, inglês e espanhol.": {"en": "languages: Portuguese, English and Spanish.", "es": "idiomas: portugués, inglés y español."}, "Escolha como instalar.": {"en": "Choose how to install.", "es": "Elige cómo instalar."}, "Todas as versões ›": {"en": "All versions ›", "es": "Todas las versiones ›"}, "Recomendado": {"en": "Recommended", "es": "Recomendado"}, "Instalador": {"en": "Installer", "es": "Instalador"}, "Instala para o seu usuário, com atalho no menu Iniciar e desinstalador do Windows.": {"en": "Installs for your user, with a Start menu shortcut and a Windows uninstaller.", "es": "Se instala para tu usuario, con acceso en el menú Inicio y desinstalador de Windows."}, "Arquivo <b style=\"color:#1d1d1f\">Nenu Setup .exe</b>": {"en": "File <b style=\"color:#1d1d1f\">Nenu Setup .exe</b>", "es": "Archivo <b style=\"color:#1d1d1f\">Nenu Setup .exe</b>"}, "Sem instalar": {"en": "No install", "es": "Sin instalar"}, "Portátil": {"en": "Portable", "es": "Portátil"}, "Um único arquivo que roda direto, de qualquer pasta ou pendrive. Bom para experimentar.": {"en": "A single file that runs as is, from any folder or USB drive. Good for trying it out.", "es": "Un único archivo que se ejecuta directo, desde cualquier carpeta o pendrive. Bueno para probar."}, "Arquivo <b style=\"color:#1d1d1f\">Nenu .exe</b>": {"en": "File <b style=\"color:#1d1d1f\">Nenu .exe</b>", "es": "Archivo <b style=\"color:#1d1d1f\">Nenu .exe</b>"}, "Primeira vez": {"en": "First time", "es": "Primera vez"}, "O Windows avisou?": {"en": "Did Windows warn you?", "es": "¿Windows te avisó?"}, "O app ainda não tem assinatura digital. Em “O Windows protegeu o computador”, clique em <b style=\"color:#1d1d1f\">Mais informações</b> e depois em <b style=\"color:#1d1d1f\">Executar assim mesmo</b>.": {"en": "The app isn't digitally signed yet. On “Windows protected your PC”, click <b style=\"color:#1d1d1f\">More info</b> and then <b style=\"color:#1d1d1f\">Run anyway</b>.", "es": "La app aún no tiene firma digital. En “Windows protegió su PC”, haz clic en <b style=\"color:#1d1d1f\">Más información</b> y luego en <b style=\"color:#1d1d1f\">Ejecutar de todas formas</b>."}, "Requisitos": {"en": "Requirements", "es": "Requisitos"}, "Windows 10 ou 11": {"en": "Windows 10 or 11", "es": "Windows 10 u 11"}, "Versão de 64 bits. Não precisa de conta nem de cadastro para usar.": {"en": "64-bit version. No account or sign-up needed.", "es": "Versión de 64 bits. No necesitas cuenta ni registro para usarla."}, "Atualizações": {"en": "Updates", "es": "Actualizaciones"}, "Cada versão no GitHub": {"en": "Every version on GitHub", "es": "Cada versión en GitHub"}, "As novas versões saem na página de releases, com a lista do que mudou. <a class=\"tlink\" href=\"https://github.com/Rabbit-Developers/Nenu-releases/releases\">Ver releases ›</a>": {"en": "New versions come out on the releases page, with a list of what changed. <a class=\"tlink\" href=\"https://github.com/Rabbit-Developers/Nenu-releases/releases\">See releases ›</a>", "es": "Las nuevas versiones salen en la página de releases, con la lista de lo que cambió. <a class=\"tlink\" href=\"https://github.com/Rabbit-Developers/Nenu-releases/releases\">Ver releases ›</a>"}, "Explore o Nenu.": {"en": "Explore Nenu.", "es": "Explora Nenu."}, "Música e letras": {"en": "Music and lyrics", "es": "Música y letras"}, "Calculadora e mais": {"en": "Calculator and more", "es": "Calculadora y más"}, "Versão portátil": {"en": "Portable version", "es": "Versión portátil"}, "Todas as versões": {"en": "All versions", "es": "Todas las versiones"}, "Ajuda": {"en": "Help", "es": "Ayuda"}, "Aviso do Windows": {"en": "Windows warning", "es": "Aviso de Windows"}, "Relatar um problema": {"en": "Report a problem", "es": "Reportar un problema"}, "Músicas, letras, compromissos e clima mostrados nesta página são exemplos. A letra sincronizada depende de a faixa ter letra disponível.": {"en": "Songs, lyrics, events and weather shown on this page are examples. Synced lyrics depend on the track having lyrics available.", "es": "Las canciones, letras, compromisos y clima de esta página son ejemplos. La letra sincronizada depende de que la canción tenga letra disponible."}, "Nenu para Windows · <a href=\"https://github.com/Rabbit-Developers/Nenu-releases\">GitHub</a>": {"en": "Nenu for Windows · <a href=\"https://github.com/Rabbit-Developers/Nenu-releases\">GitHub</a>", "es": "Nenu para Windows · <a href=\"https://github.com/Rabbit-Developers/Nenu-releases\">GitHub</a>"}},ARIA={"A ilha aberta tocando música, com capa, controles e letra sincronizada": {"en": "The island open playing music, with album art, controls and synced lyrics", "es": "La isla abierta reproduciendo música, con portada, controles y letra sincronizada"}, "Calculadora na ilha": {"en": "Calculator on the island", "es": "Calculadora en la isla"}, "Bateria do mouse e do fone": {"en": "Mouse and headphone battery", "es": "Batería del ratón y los auriculares"}, "Fileira de apps rápidos": {"en": "Row of quick apps", "es": "Fila de apps rápidas"}, "Indicador de volume": {"en": "Volume indicator", "es": "Indicador de volumen"}, "Escolha do que aparece na ilha": {"en": "Choosing what shows on the island", "es": "Elegir qué aparece en la isla"}, "Anterior": {"en": "Previous", "es": "Anterior"}, "Próximo": {"en": "Next", "es": "Siguiente"}};
