@@ -73,7 +73,9 @@ h1,h2,h3,p{margin:0}
 .story{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.sculpt{position:absolute;left:50%;top:25%;width:min(94vw,1400px);transform:translate(-50%,-50%);z-index:0;pointer-events:none;will-change:opacity,transform}
+.sculpt{position:absolute;left:50%;top:25%;width:min(94vw,1400px);transform:translate(-50%,-50%);z-index:0;pointer-events:none;aspect-ratio:1300/760;will-change:opacity,transform}
+.sculpt canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vw-l{position:absolute;left:0;top:0;opacity:.6;pointer-events:none;white-space:nowrap;font:11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#fff;font-style:normal}
 .chs{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh}
 .ch{height:100vh;height:100svh;display:flex;align-items:center;position:relative}
 .ch .wrap{width:100%;display:flex;position:relative}
@@ -230,24 +232,7 @@ footer a:hover{text-decoration:underline}
 <!-- ======================= história com o notebook 3D -->
 <div class="story" id="story">
  <div class="stage" aria-hidden="true">
-  <svg class="sculpt" id="sculpt" viewBox="0 0 1300 440">
-   <defs>
-    <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
-     <stop offset="0" stop-color="#2b2c30"/><stop offset=".38" stop-color="#f5f5f7"/><stop offset=".52" stop-color="#d8dbe2"/><stop offset=".78" stop-color="#7d818b"/><stop offset="1" stop-color="#3a3c42"/>
-    </linearGradient>
-    <linearGradient id="sx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4c52"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
-    <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <filter id="rim" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
-   </defs>
-   <g font-family="Inter, 'SF Pro Display', sans-serif" font-weight="900" font-size="360" letter-spacing="-14" text-anchor="middle">
-    <text x="650" y="356" fill="#a8ecff" opacity=".28" filter="url(#rim)">Nenu</text>
-    <text x="650" y="376" fill="url(#sx)">Nenu</text>
-    <text x="650" y="368" fill="url(#sx)">Nenu</text>
-    <text x="650" y="360" fill="url(#sx)">Nenu</text>
-    <text x="650" y="352" fill="url(#sg)">Nenu</text>
-    <text x="650" y="352" fill="none" stroke="url(#hl)" stroke-width="2.5">Nenu</text>
-   </g>
-  </svg>
+  <div class="sculpt" id="sculpt"><canvas></canvas><i class="vw-l"></i><i class="vw-l"></i><i class="vw-l"></i></div>
   <canvas id="gl"></canvas>
  </div>
 
@@ -606,6 +591,106 @@ function paintPlane(ctx,st,t,fill,glowY){
    Notebook: "Ultrabook laptop 14 inch" da Innerscene Corp, CC0 1.0 (domínio público).
    O arquivo .glb vai embutido no fim da página, em base64, para a página abrir com dois cliques. */
 const cv=$('#gl'),story=$('#story'),sculpt=$('#sculpt');
+/* ---------- palavra "Nenu" em vetor (estilo Vector Wordmark) ----------
+   Preenchimento sólido longe do cursor; perto dele a palavra vira o contorno
+   em pontos, e três alças de edição tracejadas seguem o cursor numa grade.
+   Sem cursor (celular), um cursor falso varre a palavra. */
+{
+const host=sculpt,cvw=host.querySelector('canvas'),labels=[...host.querySelectorAll('.vw-l')];
+const VW={text:'Nenu',family:'Inter, system-ui, sans-serif',weight:'900',size:330,ls:'-0.04em',reach:290,speed:50,damping:60,hSize:109,spread:27};
+const REF_W=1200,MAX_TEX=4096,HANDLES=3,CELL_ASPECT=.6,DRIFT_X=.08,DRIFT_Y=.04,DRIFT_RATE=1.3,DRIFT_RATE_Y=1.69,SWEEP_RATE=.5,SWEEP_BAND=.28,RESNAP=.2,DAMP_REF=20,DOT_D=4/440,DOT_P=12/440;
+const fr=x=>x-Math.floor(x);
+const VS='attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*.5+.5;gl_Position=vec4(aPos,0.,1.);}';
+const FS=`precision highp float;
+uniform sampler2D uMap;uniform vec2 uRes,uAtlas,uPtr,uV0,uV1,uV2;uniform float uReach,uHalf;uniform vec3 uText,uShade;uniform vec4 uAccent;varying vec2 vUv;
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec2 blurRG(vec2 uv,float e){vec4 s=vec4(0.);for(int i=0;i<6;i++){float fi=float(i);float th=radians(fi/6.*360.);vec2 d=vec2(cos(th),sin(th));vec2 o=d*(hash(vec2(fi,uv.x+uv.y))+e);s+=texture2D(uMap,uv+o*e);}return(s/6.).rg;}
+vec2 seg(vec2 p,vec2 a,vec2 b){vec2 ab=b-a,ap=p-a;float t=clamp(dot(ap,ab)/max(dot(ab,ab),1e-8),0.,1.);return vec2(length(ap-ab*t),t);}
+float stroke(float d,float lw,float px){return 1.-smoothstep(lw,lw+px,d);}
+float dl(vec2 p,vec2 a,vec2 b,float lw,float px){vec2 s=seg(p,a,b);return stroke(s.x,lw,px)*step(.5,fract(s.y*length(b-a)*100.));}
+float box(vec2 p,vec2 c,float h,float lw,float px){vec2 q=abs(p-c)-vec2(h);float d=length(max(q,0.))+min(max(q.x,q.y),0.);return stroke(abs(d),lw,px);}
+void main(){float asp=uRes.x/uRes.y;vec2 E=(vUv*uRes-(uRes-uAtlas)*.5)/uAtlas;
+float inside=step(0.,E.x)*step(E.x,1.)*step(0.,E.y)*step(E.y,1.);vec2 su=clamp(E,0.,1.);
+float b=clamp(1.-E.y*3.5,0.,1.)*.008;vec2 soft=blurRG(su,b),sharp=blurRG(su,b*.1);
+float d=length((vUv-uPtr)/vec2(1.,asp));float k=1.-pow(smoothstep(0.,max(uReach,1e-4),d),3.);
+float mask=mix(soft.r,sharp.g,k)*inside;vec3 fill=mix(uShade,uText,smoothstep(0.,1.,E.y));
+vec2 P=vec2(vUv.x*asp,vUv.y);float px=1./uRes.y,lw=px*.2;
+float lines=max(max(dl(P,uV0,uV1,lw,px),dl(P,uV1,uV2,lw,px)),dl(P,uV2,uV0,lw,px));
+float boxes=max(max(box(P,uV0,uHalf,lw,px),box(P,uV1,uHalf,lw,px)),box(P,uV2,uHalf,lw,px));
+float A=max(lines,boxes)*uAccent.a*(1.-vUv.y);
+vec4 card=vec4(fill*mask,mask);vec4 comp=vec4(uAccent.rgb*A,A)+card*(1.-A);
+gl_FragColor=comp*pow(clamp(E.y,0.,1.),.7);}`;
+const attrs={alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true};
+const gl=cvw.getContext('webgl2',attrs)||cvw.getContext('webgl',attrs);
+if(gl){
+ const isGL2=typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
+ const mk=(t,s)=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);return h};
+ const prog=gl.createProgram();gl.attachShader(prog,mk(gl.VERTEX_SHADER,VS));gl.attachShader(prog,mk(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(prog,0,'aPos');gl.linkProgram(prog);
+ const U={};['uMap','uRes','uAtlas','uPtr','uReach','uText','uShade','uAccent','uV0','uV1','uV2','uHalf'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.disable(gl.BLEND);
+ const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+ [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));
+ let boxW=1,boxH=1,dpr=1,bufW=0,bufH=0,arW=1,arH=1,key='';
+ const fontPx=()=>VW.size*(boxW/REF_W);
+ /* em telas estreitas as alças e o alcance encolhem junto com a palavra */
+ const sc=()=>Math.min(1,Math.max(.4,boxW/REF_W));
+ const font=px=>`normal ${VW.weight} ${px}px ${VW.family}`;
+ function resize(){boxW=Math.max(1,host.offsetWidth);boxH=Math.max(1,host.offsetHeight);dpr=Math.min(2,devicePixelRatio||1);
+  const w=Math.round(boxW*dpr),h=Math.round(boxH*dpr);if(w!==bufW||h!==bufH){bufW=cvw.width=w;bufH=cvw.height=h}}
+ /* atlas: R = palavra cheia, G = contorno em pontos (traço de tamanho zero com ponta redonda) */
+ function bake(){
+  const probe=document.createElement('canvas').getContext('2d');
+  const setF=(c,px)=>{c.font=font(px);try{if('letterSpacing' in c)c.letterSpacing=VW.ls}catch(e){}};
+  const meas=px=>{setF(probe,px);const m=probe.measureText(VW.text);return{w:Math.max(1,m.width),a:m.actualBoundingBoxAscent||px*.8,d:m.actualBoundingBoxDescent||px*.22}};
+  const draw=Math.max(8,fontPx());let fpx=Math.max(8,draw*dpr),m=meas(fpx),pad=fpx*.12;
+  const over=Math.max((m.w+pad*2)/MAX_TEX,(m.a+m.d+pad*2)/MAX_TEX);if(over>1){fpx=Math.max(8,fpx/over);m=meas(fpx);pad=fpx*.12}
+  const c=document.createElement('canvas');c.width=Math.ceil(m.w+pad*2);c.height=Math.ceil(m.a+m.d+pad*2);const x=c.getContext('2d');
+  x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);setF(x,fpx);x.textBaseline='alphabetic';x.globalCompositeOperation='lighter';
+  x.fillStyle='#f00';x.fillText(VW.text,pad,pad+m.a);
+  const blk=m.a+m.d;x.strokeStyle='#0f0';x.lineCap='round';x.lineJoin='round';x.lineWidth=Math.max(1,blk*DOT_D);x.setLineDash([0,Math.max(2,blk*DOT_P)]);x.strokeText(VW.text,pad,pad+m.a);
+  const css=draw/fpx;arW=c.width*css/draw;arH=c.height*css/draw;
+  gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  const pot=(c.width&(c.width-1))===0&&(c.height&(c.height-1))===0;
+  if(isGL2||pot){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ }
+ /* a Inter chega depois da primeira pintura: refaz o atlas quando carregar */
+ if(document.fonts){document.fonts.load(font(64),VW.text).then(()=>key='',()=>{});document.fonts.ready.then(()=>key='',()=>{})}
+ const target={x:-.5,y:.5},eased={x:-.5,y:.5},cells=[],verts=[];for(let i=0;i<HANDLES;i++){cells.push({x:-.5,y:.5});verts.push({x:-.5,y:.5})}
+ let hasPtr=false,sweep=0,driftT=0;
+ function snap(x,y,cw,ch){const cx=Math.floor(x/cw),cy=Math.floor(y/ch),f=[];
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const px=(cx+i+.5)*cw,py=(cy+j+.5)*ch;f.push({x:px,y:py,d:Math.hypot(px-x,py-y)})}
+  f.sort((a,b)=>a.d-b.d);for(let i=0;i<HANDLES;i++){cells[i].x=f[i+1].x;cells[i].y=f[i+1].y}}
+ /* a palavra fica atrás do texto e do notebook: o cursor vem da janela inteira */
+ addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=host.getBoundingClientRect();if(r.width<=0)return;hasPtr=true;target.x=(e.clientX-r.left)/r.width;target.y=1-(e.clientY-r.top)/r.height},{passive:true});
+ function step(dt){const rate=VW.speed/50,cw=VW.spread/100*(boxW<REF_W?Math.max(.6,sc()):1),ch=cw*CELL_ASPECT,asp=boxW/boxH;
+  if(!hasPtr){if(reduce){target.x=-.5}else{const band=(arH*Math.max(8,fontPx()))/boxH;target.x+=dt*SWEEP_RATE*rate;target.y=(1-band)/2+SWEEP_BAND*band;
+   if(target.x>1.5){target.x=-.5;eased.x=-.5}sweep+=dt;if(sweep>=RESNAP){sweep=0;snap(target.x*asp,target.y,cw,ch)}}}
+  else snap(target.x*asp,target.y,cw,ch);
+  const dm=Math.min(1,Math.max(0,VW.damping/100*DAMP_REF*dt));eased.x+=(target.x-eased.x)*dm;eased.y+=(target.y-eased.y)*dm;
+  driftT+=dt*rate;for(let i=0;i<HANDLES;i++){const c=cells[i],sx=Math.round(c.x/cw-.5),sy=Math.round(c.y/ch-.5);
+   const h1=fr(Math.sin(sx*127.1+sy*311.7)*43758.5453),h2=fr(Math.sin(sx*269.5+sy*183.3)*43758.5453);
+   verts[i].x=c.x+DRIFT_X*cw*Math.sin(driftT*DRIFT_RATE+h1*Math.PI*2);verts[i].y=c.y+DRIFT_Y*ch*Math.sin(driftT*DRIFT_RATE_Y+h2*Math.PI*2)}}
+ function labelsOut(){const asp=boxW/boxH,half=VW.hSize*sc()/2;labels.forEach((el,i)=>{const bx=verts[i].x/asp,by=verts[i].y;
+  el.style.transform=`translate(${bx*boxW-half}px,${(1-by)*boxH-half}px)`;el.textContent=Math.round(Math.min(100,Math.max(0,bx*100)))+', '+Math.round(Math.min(100,Math.max(0,by*100)))})}
+ function draw(){gl.viewport(0,0,bufW,bufH);gl.useProgram(prog);gl.uniform1i(U.uMap,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);
+  gl.uniform2f(U.uRes,boxW,boxH);const px=Math.max(8,fontPx());gl.uniform2f(U.uAtlas,arW*px,arH*px);gl.uniform2f(U.uPtr,eased.x,eased.y);
+  gl.uniform1f(U.uReach,VW.reach*sc()/boxW);gl.uniform3f(U.uText,1,1,1);gl.uniform3f(U.uShade,1,1,1);gl.uniform4f(U.uAccent,1,1,1,1);
+  gl.uniform2f(U.uV0,verts[0].x,verts[0].y);gl.uniform2f(U.uV1,verts[1].x,verts[1].y);gl.uniform2f(U.uV2,verts[2].x,verts[2].y);
+  gl.uniform1f(U.uHalf,VW.hSize*sc()/2/boxH);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ let dirty=true;new ResizeObserver(()=>dirty=true).observe(host);
+ let last=0;
+ function loop(now){requestAnimationFrame(loop);
+  /* parado quando a palavra some (rolou para baixo) ou a aba está escondida */
+  if(document.hidden||host.style.visibility==='hidden'){last=0;return}
+  const dt=last?Math.min(.1,(now-last)/1000):0;last=now;
+  if(dirty){dirty=false;resize()}
+  const k=[dpr,Math.ceil(Math.max(8,fontPx())/64)].join('|');if(k!==key){key=k;bake()}
+  step(dt);labelsOut();draw()}
+ requestAnimationFrame(loop);
+}
+}
+
 let THREE=null,R3=null,S,cam,L,pivot=null,scrMat=null,tex,cur=null,goal,tmp;
 const CLOSED=1.9; /* ângulo da tampa fechada, em radianos, em volta da dobradiça */
 async function init3D(){
