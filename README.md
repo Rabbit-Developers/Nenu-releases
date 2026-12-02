@@ -26,12 +26,12 @@ Na [página da última versão](https://github.com/Rabbit-Developers/Nenu-releas
 
 | Arquivo | Para quem |
 | --- | --- |
-| `Nenu.Setup.X.Y.Z.exe` | **Instalador** (recomendado). Cria atalho no menu Iniciar e pode abrir junto com o Windows. |
-| `Nenu.X.Y.Z.exe` | **Portátil**. Roda sem instalar, bom para testar. |
+| `Nenu-Setup-X.Y.Z.exe` | **Instalador** (recomendado). Cria atalho no menu Iniciar, pode abrir junto com o Windows e **se atualiza sozinho**. |
+| `Nenu-X.Y.Z-portatil.exe` | **Portátil**. Roda sem instalar, bom para testar. Avisa quando sai uma versão nova. |
 
 **Aviso do Windows (SmartScreen):** como o Nenu ainda não tem certificado de assinatura, o Windows pode mostrar "O Windows protegeu o computador". Clique em **Mais informações → Executar assim mesmo**.
 
-**Para atualizar**, baixe a versão nova e instale por cima. Suas configurações são mantidas.
+**Atualizações:** a partir da versão 0.2.14, o instalador baixa as versões novas sozinho e instala quando você fecha o Nenu (dá para desligar em Configurações → Sobre). A versão portátil avisa e abre a página para baixar. Quem está numa versão anterior à 0.2.14 precisa instalar a nova uma vez por cima; as configurações são mantidas.
 
 ## O que tem
 

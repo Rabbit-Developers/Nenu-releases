@@ -26,12 +26,12 @@ The [latest release page](https://github.com/Rabbit-Developers/Nenu-releases/rel
 
 | File | For |
 | --- | --- |
-| `Nenu.Setup.X.Y.Z.exe` | **Installer** (recommended). Adds a Start menu shortcut and can start with Windows. |
-| `Nenu.X.Y.Z.exe` | **Portable**. Runs without installing, good for trying it out. |
+| `Nenu-Setup-X.Y.Z.exe` | **Installer** (recommended). Adds a Start menu shortcut, can start with Windows and **updates itself**. |
+| `Nenu-X.Y.Z-portatil.exe` | **Portable**. Runs without installing, good for trying it out. Lets you know when a new version is out. |
 
 **Windows warning (SmartScreen):** Nenu doesn't have a code-signing certificate yet, so Windows may show "Windows protected your PC". Click **More info → Run anyway**.
 
-**To update**, download the new version and install it over the old one. Your settings are kept.
+**Updates:** starting with version 0.2.14, the installer downloads new versions on its own and installs them when you close Nenu (you can turn this off in Settings → About). The portable version lets you know and opens the download page. If you're on a version older than 0.2.14, install the new one over it once; your settings are kept.
 
 ## What's inside
 
